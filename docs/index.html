@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全景总览 · 钢铁雄心 4 机制典 (v1.20.2.0)</title>
+  <meta name="description" content="Hearts of Iron IV v1.20.2.0 (Operation Postern) 三军配置、陆海空战斗与补给公式、新版学说浏览器与全成就 40 档攻略">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
+  <script defer src="assets/search-index.js?v=20261226a"></script>
+  <script defer src="assets/app.js?v=20261226a"></script>
+  <script defer src="assets/interactive.js?v=20261226a"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">全景总览</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">HOI4</div>
+    <div class="brand-meta">
+      <strong>钢铁雄心 4 · 机制典</strong>
+      <small>HOI4 v1.20.2.0 · POSTERN</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 学说 / 成就</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link active"><span class="nav-dot" style="background:var(--olive)"></span><span>总览与导览 · Overview</span></a><a href="doctrines.html" class="nav-link"><span class="nav-dot" style="background:var(--p-doctrine)"></span><span>★ 新版学说与 90 子学说浏览器</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>★ 四合一实战公式计算器</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>★ 全成就 40 档交互路线图</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">五大专题 · 源码核验精讲</div>
+    <a href="ch01-meta.html" class="nav-link"><span class="nav-dot" style="background:var(--p-land)"></span><span>01 · 三军编制、装甲与空战交换比</span></a><a href="ch02-land-combat.html" class="nav-link"><span class="nav-dot" style="background:var(--p-warn)"></span><span>02 · 陆战破防、防空炮与泡泡算法</span></a><a href="ch03-supply.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>03 · 地块补给、指挥部与突破点</span></a><a href="ch04-air-peace.html" class="nav-link"><span class="nav-dot" style="background:var(--p-air)"></span><span>04 · 空战效率与和平谈判点数</span></a><a href="runs-01-10.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>05 · 前十档深度攻略与防废档</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：HOI4 <strong>v1.20.2.0 (Operation Postern)</strong><br>
+    底层直采：<code>00_defines.lua</code> / 14 轨道 90 子学说 / <code>ai_equipment</code> / Steam 220/298 进度
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+          <section class="hero-banner">
+  <div class="eyebrow">HEARTS OF IRON IV · MECHANICS &amp; ACHIEVEMENT COMPENDIUM · v1.20.2.0</div>
+  <h1>钢铁雄心 4 · 机制图谱、三军配置与全成就速查典</h1>
+  <p class="subtitle">直采本机 <strong>Hearts of Iron IV v1.20.2.0 (Operation Postern)</strong> 游戏源码（<code>00_defines.lua</code>、<code>common/doctrines/</code>、<code>common/units/</code>、<code>common/ai_equipment/</code>、<code>00_static_modifiers.txt</code>），融合 <code>@钢4ocea</code> 现版本实战配置与 Steam 成就数据（220 / 298），一站覆盖 <strong>三军编制、陆海空战斗公式、地块补给站、指挥部与突破点、新版四层学说体系、和平谈判与全成就 40 档攻略</strong>。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">基准版本：v1.20.2.0 (1ca0)</span>
+    <span class="meta-chip">14 学说轨道 · 90 子学说直采</span>
+    <span class="meta-chip">4 合 1 实战公式实算器</span>
+    <span class="meta-chip">全成就 40 档随机化进度表</span>
+    <span class="meta-chip">按 Ctrl+K 或 / 全站秒搜</span>
+  </div>
+</section>
+
+<div class="card-grid">
+  <a href="doctrines.html" class="card" style="border-top:4px solid var(--p-doctrine)">
+    <h3>★ 新版学说与 90 子学说浏览器</h3>
+    <p>拆解母学说、轨道里程碑、精通度与精通银行机制，交互筛选陆/空/海/特种全部 14 轨道与 90 个子学说的触发与增益条件。</p>
+  </a>
+  <a href="lab.html" class="card" style="border-top:4px solid var(--p-supply)">
+    <h3>★ 四合一实战公式计算器</h3>
+    <p>实时实算：多师打 1 师破防与小时组织度伤害、师级防空炮 CAS/红空收益、地块补给逐步衰减、空战 3v1 探测与交换比。</p>
+  </a>
+  <a href="achievements.html" class="card" style="border-top:4px solid var(--p-ach)">
+    <h3>★ 全成就 40 档交互路线图</h3>
+    <p>基于 Steam 220/298 进度规划剩余 78 项成就：37 档立即可玩 + 3 档 TTBE，支持检索、难度筛选与本地打勾记录。</p>
+  </a>
+  <a href="runs-01-10.html" class="card" style="border-top:4px solid var(--p-warn)">
+    <h3>★ 前十档深度攻略与防废档</h3>
+    <p>#1 伊朗至 #10 国民政府逐档拆解：历史/非历史开局选型、AI 预设路线核验、核心卡点与 30 秒铁人刷局验货法。</p>
+  </a>
+</div>
+
+<div class="card" style="margin-bottom:22px">
+  <h3 style="margin:0 0 10px">常见实战卡点 · 症状一秒直达</h3>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>你遇到的实战问题</th><th>核心底层根因（v1.20.2.0 源码）</th><th>直达精讲 / 实算器</th></tr></thead>
+    <tbody>
+      <tr><td>为什么 100 攻打不掉多少组织度 / 多师打 1 师怎么破防</td><td>未破防仅 10% 命中（0.1325 组织度/h）；防守防御是共享池，多师总攻溢出部分吃 40% 暴击</td><td><a href="ch02-land-combat.html">Ch02 陆战公式</a> · <a href="lab.html#calc-land">破防实算器</a></td></tr>
+      <tr><td>为什么会出现「绿 18」「红 82」或「绿 86 瞬间跳红 31」</td><td>数字=前排组织度现状占比（不含预备队），颜色=耗光耗时趋势；预备队进场瞬间拉大分母</td><td><a href="ch02-land-combat.html">Ch02 泡泡算法</a></td></tr>
+      <tr><td>每个师到底该配多少防空炮？省份防空塔能防 CAS 吗？</td><td>师均 <code>AA ≥ 4.3</code> 立刻吃满 -75% CAS 减伤封顶；防空塔只防战轰/后勤打击（每级 -12%）</td><td><a href="ch02-land-combat.html">Ch02 防空定量</a> · <a href="lab.html#calc-aa">防空实算器</a></td></tr>
+      <tr><td>前线突然爆红断粮，起步衰减 0.50 / 递增衰减 0.70 怎么算</td><td>首都总库 → 补给站水塔（10+5×铁路）→ 单格水龙头（每步递增 +0.70），双卡车+满基建可救 30 倍</td><td><a href="ch03-supply.html">Ch03 补给详解</a> · <a href="lab.html#calc-supply">补给实算器</a></td></tr>
+      <tr><td>集团军指挥部（HQ）和特殊项目突破点值不值得早搞</td><td>无 HQ 规划上限与速度打 8 折；10 支援装备给 26 师套光环；科研槽 +0.12%/天 + 设施科学家基础研究</td><td><a href="ch03-supply.html">Ch03 指挥部与突破点</a></td></tr>
+      <tr><td>空优任务效率掉不满 / 1940 战斗机对 AI 交换比是多少</td><td>航程覆盖、机场超载(2×惩罚)、缺油(×0.25)扣界面效率；学说词条直接放大实战空攻/空防/机动</td><td><a href="ch04-air-peace.html">Ch04 空战效率</a> · <a href="ch01-meta.html">1940 交换比</a></td></tr>
+      <tr><td>新版学说换母学说会怎样？子学说精通度怎么刷最快？</td><td>切换母学说重置全领域精通；单轨月上限 40 点；装甲 10× / 支援 8× 吃满快；派武官白嫖 10%</td><td><a href="doctrines.html">新版学说浏览器</a></td></tr>
+      <tr><td>和平谈判第 6 轮之后为什么不再给新点数？</td><td>总分池 = 战败方价值×1.35，仅前 5 轮各发 20%；第 6 轮起只有余额与递减冲突退款（100/92/84/76%）</td><td><a href="ch04-air-peace.html">Ch04 和会点数</a></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<section class="diagram-card">
+  <figcaption class="diagram-head">
+    <span>全局系统导图 · 战争机器六大模块传导</span>
+    <strong>《钢铁雄心 4 (v1.20.2.0)》核心机制流转总图</strong>
+  </figcaption>
+  <div class="diagram-scroll"><svg viewBox="0 0 960 250" width="100%" style="max-width:960px;height:auto;display:block;margin:0 auto" role="img" aria-label="钢铁雄心4核心机制流转图">
+    <defs>
+      <marker id="hoi-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c6848"/>
+      </marker>
+    </defs>
+    <g><rect x="20" y="22" width="210" height="74" rx="9" fill="#e6efe5" stroke="#3e5b3c" stroke-width="1.6"/><text x="125" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1a222b">① 三军编制与装备设计</text><text x="125" y="73" text-anchor="middle" font-size="11" fill="#505e6d">步坦炮编制 / 坦克·飞机·舰船蓝图</text></g>
+    <g><rect x="260" y="22" width="210" height="74" rx="9" fill="#f7ece0" stroke="#9a6b24" stroke-width="1.6"/><text x="365" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1a222b">② 补给网络、HQ 与项目</text><text x="365" y="73" text-anchor="middle" font-size="11" fill="#505e6d">首都库→水塔→单格 / 规划100% / 突击工兵</text></g>
+    <g><rect x="500" y="22" width="210" height="74" rx="9" fill="#e6eff7" stroke="#265985" stroke-width="1.6"/><text x="605" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1a222b">③ 制空体系、空战与防空</text><text x="605" y="73" text-anchor="middle" font-size="11" fill="#505e6d">探测+3v1 / 空防空攻 / AA -75% CAS</text></g>
+    <g><rect x="740" y="22" width="200" height="74" rx="9" fill="#f9e8ec" stroke="#9b2c3d" stroke-width="1.6"/><text x="840" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1a222b">④ 陆战攻防与战斗泡泡</text><text x="840" y="73" text-anchor="middle" font-size="11" fill="#505e6d">10%/40%破防 / 0.053组织度 / 绿泡趋势</text></g>
+    <g><rect x="140" y="152" width="310" height="74" rx="9" fill="#f1e9f6" stroke="#6a3d7a" stroke-width="1.6"/><text x="295" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#1a222b">⑤ v1.20 新版四层学说体系</text><text x="295" y="203" text-anchor="middle" font-size="11" fill="#505e6d">母学说里程碑 + 14轨道 + 90子学说 + 精通度(月上限40)</text></g>
+    <g><rect x="510" y="152" width="310" height="74" rx="9" fill="#e5f2f2" stroke="#1d6b6e" stroke-width="1.6"/><text x="665" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#1a222b">⑥ 和平谈判与全成就规划</text><text x="665" y="203" text-anchor="middle" font-size="11" fill="#505e6d">1.35×分池 / 5轮20% / 冲突退款 / 40档全成就</text></g>
+    <line x1="230" y1="59" x2="258" y2="59" stroke="#7c6848" stroke-width="1.8" marker-end="url(#hoi-arr)"/>
+    <line x1="470" y1="59" x2="498" y2="59" stroke="#7c6848" stroke-width="1.8" marker-end="url(#hoi-arr)"/>
+    <line x1="710" y1="59" x2="738" y2="59" stroke="#7c6848" stroke-width="1.8" marker-end="url(#hoi-arr)"/>
+    <line x1="840" y1="96" x2="730" y2="150" stroke="#7c6848" stroke-width="1.8" marker-end="url(#hoi-arr)"/>
+    <line x1="790" y1="96" x2="410" y2="150" stroke="#7c6848" stroke-width="1.8" marker-end="url(#hoi-arr)"/>
+    <line x1="260" y1="152" x2="155" y2="98" stroke="#7c6848" stroke-width="1.8" marker-end="url(#hoi-arr)"/>
+  </svg></div>
+</section>
+
+<h2 style="font-family:var(--font-serif);margin:0 0 14px">五大深度精讲章节</h2>
+<div class="chapter-grid">
+  <article class="ch-card">
+    <div class="ch-card-head"><span class="ch-num">CH 01</span><span class="pillar-badge" style="background:var(--p-land)">三军配置与蓝图</span></div>
+    <h3><a href="ch01-meta.html">现版本三军配置、装甲/空海蓝图与 1940 空战交换比</a></h3>
+    <p>破除过时图文误区，结合 <code>@钢4ocea</code> 实战方案与本地模块数值，给出陆军编制、中坦/重坦设计、战斗机/CAS 蓝图、舰队编组、按国力抄作业决策表，以及 1940 改进机身对阵各国 AI 战斗机的精确白板与 IC 交换比。</p>
+    <div class="ch-flow"><strong>覆盖：</strong>陆军编制 · 装甲设计 · 空军交换比 · 海军配置 · 抄作业总表</div>
+  </article>
+  <article class="ch-card">
+    <div class="ch-card-head"><span class="ch-num">CH 02</span><span class="pillar-badge" style="background:var(--p-warn)">陆战底层数学</span></div>
+    <h3><a href="ch02-land-combat.html">陆战攻击伤害、多师破防、防空炮定量与泡泡算法</a></h3>
+    <p>拆解 100 攻（不破防）每小时 0.1325 / 0.1855 组织度伤害、影响攻击力的加算与乘算桶表、多师集火消耗单师共享防御池、师级防空炮（4.3 阈值 75% CAS 减伤与红空曲线）与省份防空塔定量，以及泡泡数字/颜色三大算例。</p>
+    <div class="ch-flow"><strong>覆盖：</strong>伤害公式 · 乘算桶 · 多师破防 · 防空炮定量 · 战斗泡泡</div>
+  </article>
+  <article class="ch-card">
+    <div class="ch-card-head"><span class="ch-num">CH 03</span><span class="pillar-badge" style="background:var(--p-supply)">后勤与指挥体系</span></div>
+    <h3><a href="ch03-supply.html">地块补给算例、补给站、指挥部（HQ）与突破点机制</a></h3>
+    <p>用「总水厂 → 水塔 → 单格水龙头」彻底讲透首都补给库、起步衰减 0.50 与递增衰减 0.70 及三大手把手算例；附集团军/海军 HQ 全军光环表、特殊项目突破点 5 大积累来源与突击工兵连 3 步解锁流程。</p>
+    <div class="ch-flow"><strong>覆盖：</strong>首都补给库 · 起步/递增衰减 · Army/Naval HQ · 突破点 · 突击工兵</div>
+  </article>
+  <article class="ch-card">
+    <div class="ch-card-head"><span class="ch-num">CH 04</span><span class="pillar-badge" style="background:var(--p-air)">制空与战后分赃</span></div>
+    <h3><a href="ch04-air-peace.html">空战三阶段、空优任务效率与和平谈判点数机制</a></h3>
+    <p>精准拆解 8h 空战节奏、探测率（雷达/机数/天气/夜间）、3v1 接敌上限与速度+65%/机动-45% 击落公式；区分界面任务效率与学说属性放大词条；详解和会 1.35× 总分池、前 5 轮 20% 发放与第 6 轮起冲突退款。</p>
+    <div class="ch-flow"><strong>覆盖：</strong>空战机制 · 空优效率 · 战争分数 · 前 5 轮发分 · 冲突退款</div>
+  </article>
+  <article class="ch-card">
+    <div class="ch-card-head"><span class="ch-num">CH 05</span><span class="pillar-badge" style="background:var(--p-ach)">全成就实战攻略</span></div>
+    <h3><a href="runs-01-10.html">前十档（#1 – #10）深度攻略、预设路线核验与防废档</a></h3>
+    <p>覆盖 #1 伊朗至 #10 国民政府的历史/非历史选型表、德苏对波兰宣战概率源码核验、#1 伊朗 30 秒铁人刷局验货法，以及智利、日本、捷克、英国 7 合 1、比利时、印度莫卧儿、澳洲、菲律宾、抗日 3 合 1 核心卡点。</p>
+    <div class="ch-flow"><strong>覆盖：</strong>#1–#10 逐档攻略 · 德苏路线核验 · 防废档红线 · 40 档总表联动</div>
+  </article>
+</div>
+
+          
+        </div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted)">🔎</span>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="搜索公式、学说、防空、补给、泡泡、和会、成就或国家..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

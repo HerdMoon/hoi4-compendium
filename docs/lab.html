@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>四合一实战公式计算器 · 钢铁雄心 4 机制典 (v1.20.2.0)</title>
+  <meta name="description" content="Hearts of Iron IV v1.20.2.0 (Operation Postern) 三军配置、陆海空战斗与补给公式、新版学说浏览器与全成就 40 档攻略">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
+  <script defer src="assets/search-index.js?v=20261226a"></script>
+  <script defer src="assets/app.js?v=20261226a"></script>
+  <script defer src="assets/interactive.js?v=20261226a"></script>
+</head>
+<body data-page="lab">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">公式计算器</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">HOI4</div>
+    <div class="brand-meta">
+      <strong>钢铁雄心 4 · 机制典</strong>
+      <small>HOI4 v1.20.2.0 · POSTERN</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 学说 / 成就</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--olive)"></span><span>总览与导览 · Overview</span></a><a href="doctrines.html" class="nav-link"><span class="nav-dot" style="background:var(--p-doctrine)"></span><span>★ 新版学说与 90 子学说浏览器</span></a><a href="lab.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-supply)"></span><span>★ 四合一实战公式计算器</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>★ 全成就 40 档交互路线图</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">五大专题 · 源码核验精讲</div>
+    <a href="ch01-meta.html" class="nav-link"><span class="nav-dot" style="background:var(--p-land)"></span><span>01 · 三军编制、装甲与空战交换比</span></a><a href="ch02-land-combat.html" class="nav-link"><span class="nav-dot" style="background:var(--p-warn)"></span><span>02 · 陆战破防、防空炮与泡泡算法</span></a><a href="ch03-supply.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>03 · 地块补给、指挥部与突破点</span></a><a href="ch04-air-peace.html" class="nav-link"><span class="nav-dot" style="background:var(--p-air)"></span><span>04 · 空战效率与和平谈判点数</span></a><a href="runs-01-10.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>05 · 前十档深度攻略与防废档</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：HOI4 <strong>v1.20.2.0 (Operation Postern)</strong><br>
+    底层直采：<code>00_defines.lua</code> / 14 轨道 90 子学说 / <code>ai_equipment</code> / Steam 220/298 进度
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+          <section class="hero-banner">
+  <div class="eyebrow">INTERACTIVE WAR-ROOM LAB · v1.20.2.0 DEFINES</div>
+  <h1>HOI4 四合一实战公式计算器</h1>
+  <p class="subtitle">全部公式与常量直采本地 <strong>v1.20.2.0 <code>00_defines.lua</code></strong>：实时演算 <strong>多师打 1 师破防伤害、师级防空炮定量收益、单格补给逐步衰减、空战 3v1 探测与交换比</strong>。</p>
+</section>
+
+<div id="hoi4-lab-root" class="calc-grid">
+  <section class="calc-card" id="calc-land">
+    <h3>① 陆战伤害 &amp; 多师破防共享池实算器</h3>
+    <div class="calc-row"><label><span>进攻师数量（同时瞄准 1 个守军）</span><span id="c1-divs-v"></span></label><input id="c1-divs" type="range" min="1" max="6" value="3"></div>
+    <div class="calc-row"><label><span>单师有效攻击力（含地形/修正/软硬配比）</span><span id="c1-atk-v"></span></label><input id="c1-atk" type="range" min="20" max="800" step="10" value="150"></div>
+    <div class="calc-row"><label><span>防守单师防御池（每小时重置）</span><span id="c1-def-v"></span></label><input id="c1-def" type="range" min="0" max="1200" step="10" value="300"></div>
+    <div class="calc-row"><label><span>防守师当前组织度</span><span id="c1-org-v"></span></label><input id="c1-org" type="range" min="10" max="100" step="2" value="60"></div>
+    <div class="calc-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer"><input id="c1-armor" type="checkbox"> 进攻方拥有金盾优势（组织度骰 1d4 → 1d6，均伤 +40%）</label></div>
+    <div id="c1-res" class="calc-result"></div>
+  </section>
+
+  <section class="calc-card" id="calc-aa">
+    <h3>② 陆军师级防空炮（AA）定量收益计算器</h3>
+    <div class="calc-row"><label><span>全师对空攻击（1936 支防 = 15.2｜1940 = 20｜SPAA = 60+）</span><span id="c2-aa-v"></span></label><input id="c2-aa" type="range" min="0" max="150" step="0.5" value="15.2"></div>
+    <div class="calc-row"><label><span>敌方空域制空权优势程度（满红空 100% = -35% 防御）</span><span id="c2-redair-v"></span></label><input id="c2-redair" type="range" min="0" max="100" step="5" value="100"></div>
+    <div id="c2-res" class="calc-result"></div>
+  </section>
+
+  <section class="calc-card" id="calc-supply">
+    <h3>③ 地块单格补给流（起步 0.50 / 递增 0.70）计算器</h3>
+    <div class="calc-row"><label><span>连回首都瓶颈铁路等级</span><span id="c3-rail-v"></span></label><input id="c3-rail" type="range" min="1" max="5" value="3"></div>
+    <div class="calc-row">
+      <label><span>补给站摩托化等级</span></label>
+      <select id="c3-moto" class="select-ctrl" style="width:100%">
+        <option value="0">0 级：马车（+0 起点流）</option>
+        <option value="1">1 级：单卡车（≈ +1.1 起点流）</option>
+        <option value="2" selected>2 级：双卡车全摩托化（≈ +2.2 起点流）</option>
+      </select>
+    </div>
+    <div class="calc-row"><label><span>距离补给站格数（0 = 站内本身）</span><span id="c3-dist-v"></span></label><input id="c3-dist" type="range" min="0" max="6" value="3"></div>
+    <div class="calc-row"><label><span>沿途州基础设施等级（每级减免 6% 衰减）</span><span id="c3-infra-v"></span></label><input id="c3-infra" type="range" min="0" max="5" value="3"></div>
+    <div class="calc-row">
+      <label><span>沿途主要地形</span></label>
+      <select id="c3-terrain" class="select-ctrl" style="width:100%">
+        <option value="-0.2">城市（-20% 衰减）</option>
+        <option value="0" selected>平原（0%）</option>
+        <option value="0.08">森林（+8%）</option>
+        <option value="0.10">丘陵（+10%）</option>
+        <option value="0.12">山地（+12%）</option>
+        <option value="0.14">沙漠（+14%）</option>
+        <option value="0.16">丛林 / 沼泽（+16%）</option>
+      </select>
+    </div>
+    <div class="calc-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer"><input id="c3-river" type="checkbox"> 路径跨河（衰减再 +20%）</label></div>
+    <div id="c3-res" class="calc-result"></div>
+  </section>
+
+  <section class="calc-card" id="calc-air">
+    <h3>④ 空战 3v1 探测接敌与交换比估算器</h3>
+    <div class="two-col" style="margin-bottom:0;gap:12px">
+      <div>
+        <div class="calc-row"><label><span>我方有效出动架数</span><span id="c4-our-n-v"></span></label><input id="c4-our-n" type="range" min="100" max="3000" step="50" value="1000"></div>
+        <div class="calc-row"><label><span>我方对空攻击</span><span id="c4-our-atk-v"></span></label><input id="c4-our-atk" type="range" min="10" max="90" value="54"></div>
+        <div class="calc-row"><label><span>我方对空防御</span><span id="c4-our-def-v"></span></label><input id="c4-our-def" type="range" min="5" max="45" value="25"></div>
+        <div class="calc-row"><label><span>我方探测率（含雷达）</span><span id="c4-our-det-v"></span></label><input id="c4-our-det" type="range" min="10" max="100" step="5" value="80"></div>
+      </div>
+      <div>
+        <div class="calc-row"><label><span>敌方有效出动架数</span><span id="c4-en-n-v"></span></label><input id="c4-en-n" type="range" min="100" max="3000" step="50" value="1000"></div>
+        <div class="calc-row"><label><span>敌方对空攻击</span><span id="c4-en-atk-v"></span></label><input id="c4-en-atk" type="range" min="10" max="90" value="30"></div>
+        <div class="calc-row"><label><span>敌方对空防御</span><span id="c4-en-def-v"></span></label><input id="c4-en-def" type="range" min="5" max="45" value="13"></div>
+        <div class="calc-row"><label><span>敌方探测率</span><span id="c4-en-det-v"></span></label><input id="c4-en-det" type="range" min="10" max="100" step="5" value="50"></div>
+      </div>
+    </div>
+    <div id="c4-res" class="calc-result"></div>
+  </section>
+</div>
+
+          
+        </div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted)">🔎</span>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="搜索公式、学说、防空、补给、泡泡、和会、成就或国家..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

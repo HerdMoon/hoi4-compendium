@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空战三阶段、空优任务效率与和平谈判点数机制 · 钢铁雄心 4 机制典 (v1.20.2.0)</title>
+  <meta name="description" content="Hearts of Iron IV v1.20.2.0 (Operation Postern) 三军配置、陆海空战斗与补给公式、新版学说浏览器与全成就 40 档攻略">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
+  <script defer src="assets/search-index.js?v=20261226a"></script>
+  <script defer src="assets/app.js?v=20261226a"></script>
+  <script defer src="assets/interactive.js?v=20261226a"></script>
+</head>
+<body data-page="ch04">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">Ch04 · 空战与和会</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">HOI4</div>
+    <div class="brand-meta">
+      <strong>钢铁雄心 4 · 机制典</strong>
+      <small>HOI4 v1.20.2.0 · POSTERN</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 学说 / 成就</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--olive)"></span><span>总览与导览 · Overview</span></a><a href="doctrines.html" class="nav-link"><span class="nav-dot" style="background:var(--p-doctrine)"></span><span>★ 新版学说与 90 子学说浏览器</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>★ 四合一实战公式计算器</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>★ 全成就 40 档交互路线图</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">五大专题 · 源码核验精讲</div>
+    <a href="ch01-meta.html" class="nav-link"><span class="nav-dot" style="background:var(--p-land)"></span><span>01 · 三军编制、装甲与空战交换比</span></a><a href="ch02-land-combat.html" class="nav-link"><span class="nav-dot" style="background:var(--p-warn)"></span><span>02 · 陆战破防、防空炮与泡泡算法</span></a><a href="ch03-supply.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>03 · 地块补给、指挥部与突破点</span></a><a href="ch04-air-peace.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-air)"></span><span>04 · 空战效率与和平谈判点数</span></a><a href="runs-01-10.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>05 · 前十档深度攻略与防废档</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：HOI4 <strong>v1.20.2.0 (Operation Postern)</strong><br>
+    底层直采：<code>00_defines.lua</code> / 14 轨道 90 子学说 / <code>ai_equipment</code> / Steam 220/298 进度
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid">
+        <div class="article-col">
+          <section class="hero-banner">
+  <div class="eyebrow">CHAPTER 04 · AIR COMBAT, EFFICIENCY &amp; PEACE CONFERENCES</div>
+  <h1>空战三阶段、空优任务效率与和平谈判点数机制</h1>
+  <p class="subtitle">系统拆解 8 小时空战轮次、探测率（雷达/机数/天气/夜间）、3v1 接敌上限与空防/速度/机动击落公式；严格区分界面任务效率与学说词条放大；详解和会 <code>1.35×</code> 总分池、前 5 轮 20% 发放与第 6 轮起冲突折价退款。</p>
+  <div class="hero-meta-row"><span class="meta-chip">8h 轮次与 3v1 接敌上限</span><span class="meta-chip">界面效率 vs 空优属性放大</span><span class="meta-chip">和会 1.35× 分池与 20%×5</span><span class="meta-chip">冲突退款 100/92/84/76%</span></div>
+</section>
+<section class="mech-section" id="一-空战的核心机制是什么-box"><h2 id="一-空战的核心机制是什么">一、空战的核心机制是什么？</h2>
+<p>陆基空战按 <strong>8 小时一轮（每天 3 轮：01:00 / 09:00 / 17:00）</strong> 结算（<code>HOURS_DELAY_AFTER_EACH_COMBAT = 4</code>，往返计 8 小时；航母海空战为每 3 小时一轮）。每轮按 <strong>探测 → 接敌配对 → 伤害结算</strong> 三步走：</p>
+<h4>1. 探测（先找到多少架敌机）</h4>
+<p>你能打到多少敌机，取决于你的<strong>探测率（Air Detection）</strong>：</p>
+<ul><li><strong>基础加成（相加，封顶 100%）</strong>：<ul><li>地面控制度：最高 <strong>+10%</strong>（<code>DETECT_CHANCE_FROM_OCCUPATION = 0.10</code>）</li><li>雷达覆盖：最高 <strong>+50%</strong>（<code>DETECT_CHANCE_FROM_RADARS = 0.5</code>）</li><li>己方空域内飞机数量：最高 <strong>+80%</strong>（<code>DETECT_CHANCE_FROM_AIRCRAFTS = 0.8</code>，在空域内达 <strong>3000 架</strong> 时吃满；非空优/非搜索任务飞机效率折半）</li></ul></li><li><strong>环境惩罚（乘算）</strong>：<ul><li><strong>夜间</strong>：<strong>-50%</strong>（<code>DETECT_CHANCE_FROM_NIGHT = -0.5</code>）</li><li><strong>恶劣天气</strong>：小雨 <code>-10%</code>、小雪 <code>-15%</code>、大雨 <code>-20%</code>、暴雪 <code>-30%</code>、沙尘暴 <code>-90%</code></li></ul></li><li><strong>目标显眼度</strong>：CAS 显眼度 <strong>×2</strong>，港口袭击 <strong>×10</strong>（更容易被截击）。</li></ul>
+<h4>2. 接敌上限（最多 3 打 1）</h4>
+<ul><li>首先，己方实际能参战的架数 = <code>联队飞机数 × 任务效率</code>。</li><li>接着，引擎允许己方最多派出 <strong>被探测敌机数 × 3</strong> 的飞机开火（<code>COMBAT_MULTIPLANE_CAP = 3.0</code>）。<ul><li>例：敌方有 1000 架飞机，你探测率 50% → 发现 500 架 → 你最多能同时让 <strong>1500 架</strong> 战斗机开火，再多出来的飞机本轮打酱油。这就是为什么<strong>雷达和探测率能直接放大兵力优势</strong>。</li></ul></li></ul>
+<h4>3. 伤害与击落公式（为什么现版本空防/空攻 &gt; 机动）</h4>
+<p>在 v1.20.2.0（<code>00_defines.lua</code>）中：</p>
+<ul><li><strong>基础伤害</strong>： <code>基础伤害 = 参战架数 × 对空攻击 × 0.2</code></li><li><strong>速度差增伤（进攻端）</strong>：<ul><li>相对速度优势：最高提供 <strong>+65%</strong> 伤害（<code>COMBAT_BETTER_SPEED_DAMAGE_INCREASE = 0.65</code>，速度倍率差上限 <code>3.5</code> 倍）。</li><li>绝对速度微调：只要比对面快，额外按 <code>TOP_SPEED_DAMAGE_BONUS_FACTOR = 0.025</code>（极速/800）给少量增伤。</li></ul></li><li><strong>机动差减伤（防守端）</strong>：<ul><li>机动高于对方时，最多减少所受伤害 <strong>45%</strong>（<code>COMBAT_BETTER_AGILITY_DAMAGE_REDUCTION = 0.45</code>，机动倍率差上限 <code>4.0</code> 倍）。</li></ul></li><li><strong>最终击落数（空防作分母）</strong>： <code>预期击落数 ≈ 0.01 × (基础伤害 × (1 + 速度增伤 - 敌机动减伤)) / (目标对空防御) × 载体倍率</code><ul><li>陆基空战载体倍率 = <code>1</code>，航母海战空战 = <code>5</code>（<code>COMBAT_DAMAGE_SCALE_CARRIER = 5</code>，所以海空战极其血腥）。</li><li>每次击落 1 架飞机，损失 <code>10%</code> 对应人力（<code>MANPOWER_LOSS_RATIO_PLANE_SHOT = 0.10</code>）。</li></ul></li><li><strong>额外机制 — 干扰（Disruption）</strong>：战斗机遇上敌方轰炸机/CAS 时，除了击落，还会按 <code>DISRUPTION_FACTOR = 4.0</code>（主要看<strong>速度</strong>和<strong>探测</strong>）迫使敌机中止投弹，被干扰的敌机本轮没法对地输出。</li></ul>
+<hr>
+</section>
+<section class="mech-section" id="二-空优任务效率受到什么影响-box"><h2 id="二-空优任务效率受到什么影响">二、空优任务效率受到什么影响？</h2>
+<p>游戏里名字都叫“任务效率”，但实际包含<strong>两个不同的层面</strong>：</p>
+<h4>1. 地图界面上的“任务效率”（<code>0%–100%</code> 进度条，决定几成飞机真能出动）</h4>
+<p>它直接乘在出动架数和制空权点数上（<span class='math-inline'>制空权 = 架数 × 机型权重 × 任务效率</span>），受以下 6 项影响：</p>
+<ol><li><strong>航程覆盖率（最关键）</strong>：机场到目标空域各地块的覆盖比例，覆盖不到 100% 就会按比例硬扣效率（外挂副油箱 / 贴近前线修机场的核心意义）。</li><li><strong>机场超载</strong>：超过机场容量时按 <strong><code>CAPACITY_PENALTY = 2</code></strong> 惩罚——<strong>每超载 1%，扣 2% 任务效率</strong>（超载 50% 直接效率归零，一架都飞不起来）。</li><li><strong>燃油与补给</strong>：<ul><li>燃油耗尽时，任务效率直接乘以 <strong><code>0.25</code></strong>（<code>MISSION_EFFICIENCY_MULT_AT_LACK_OF_FUEL = 0.25</code>）。</li><li>机场所在地块缺补给会直接限制机场的油料和补给流入，进而拉低效率。</li></ul></li><li><strong>刚调换空域的适应惩罚</strong>：刚转场/换任务空域会瞬间 <strong>-90%</strong> 效率（<code>EFFICIENCY_REGION_CHANGE_PENALTY_FACTOR = 0.9</code>），然后按小时恢复：<ul><li>战斗机 / CAS：每天恢复 <strong>+88.8%</strong>（约 1 天多回满）</li><li>战术轰炸机 / 海轰：每天只回 <strong>+19.2%</strong>（约 5 天）</li><li>战略轰炸机：每天只回 <strong>+7.2%</strong>（要 12 天多）</li></ul></li><li><strong>天气惩罚</strong>（<code>00_static_modifiers.txt</code>）：<ul><li>小雨 / 小雪：<strong>-10%</strong></li><li>大雨 / 暴雪：<strong>-30%</strong></li><li>沙尘暴：<strong>-50%</strong></li></ul></li><li><strong>额外地勤（More Ground Crews）</strong>：花 <strong>20 指挥点</strong> 给空域开“更多地勤”，提供 <strong>+10%</strong> 任务效率（可抵消天气/航程扣减，总值仍封顶 100%）。</li></ol>
+<h4>2. 学说 / 顾问 / 空军精神给的“空优任务效率”（<code>air_superiority_efficiency</code>）</h4>
+<ul><li>这个词条<strong>不受 100% 上限浪费</strong>：执行空优任务时，它直接放大飞机的<strong>实战空攻、空防和机动</strong>： <code>实战属性 = 面板属性 × (1 + 空优任务效率加成)</code></li><li>所以哪怕你的航程、油料全满（界面显示 100%），空军学说和空优顾问给的 <code>+10% / +20% 空优任务效率</code> 依然会实打实提高你的空战交换比。</li></ul>
+<hr>
+</section>
+<section class="mech-section" id="三-和平谈判的点数-以及后续每轮点数-是怎么算的-box"><h2 id="三-和平谈判的点数-以及后续每轮点数-是怎么算的">三、和平谈判的点数（以及后续每轮点数）是怎么算的？</h2>
+<p>现版本（BBA 重做后的拍卖制，见 <code>00_defines.lua</code>）分<strong>三步</strong>算：</p>
+<h4>第 1 步：先算“全和会总分池”与你的“战争参与度占比”</h4>
+<ol><li><strong>全和会总分池</strong>： <code>总分池 = 战败方所有地块/资产基础总价值 × 1.35</code> （<code>PEACE_SCORE_SCALE_FACTOR = 1.35</code>，多给 35% 缓冲用来抵消流拍和竞价损耗。）</li><li><strong>每个战胜国的战争分数来源</strong>（<code>00_defines.lua</code> &amp; <code>L1549-L1551</code>）：<ul><li><strong>占领地块</strong>：首次占领 <code>+4.0 × 省份价值</code></li><li><strong>陆战杀伤</strong>：每点敌军兵力伤害 <code>+0.1</code>（进攻且获胜时 × <code>1.2</code>），每摧毁 1 IC 敌军装备 <code>+0.08</code></li><li><strong>击落敌机</strong>：每摧毁 1 IC 敌机 <code>+0.08</code></li><li><strong>击沉舰船</strong>：每击沉 1 IC 军舰 <code>+0.05</code> + 每击杀 1 水兵 <code>+0.004</code>；每沉 1 运输船 <code>+0.05</code></li><li><strong>战略轰炸</strong>：每点建筑伤害 <code>+0.02</code>（敌方每个在役民工每月扣减 <code>0.10</code> 衰减）</li><li><strong>己方伤亡</strong>：每 1000 伤亡 <code>+0.5</code>（已投降的国家 × <code>0.25</code>）</li><li><strong>租借法案</strong>：送出每 1 IC 装备（或 100 燃油）<code>+0.003</code>；收到则 <code>-0.002</code></li></ul></li><li><strong>进和会前的二次重分配</strong>：<ul><li><strong>小透明清零</strong>：战争参与度 <code>&lt; 5%</code>（<code>PEACE_SCORE_RESET_LOW_SCORE_THRESHOLD = 0.05</code>）的国家，只要场上有至少一个战胜国参与度 <code>≥ 10%</code>，其分数会直接归零分给高分国。</li><li><strong>阵营影响力抽成</strong>：阵营内每个成员分出 <strong>10%</strong> 分数给本阵营影响力最高的前 <strong>2</strong> 名国家（<code>PEACE_SCORE_TRANSFERRED_FROM_FACTION_INFLUENCE = 0.1</code>，<code>TOP_FACTION_INFLUENCE_AMOUNT = 2</code>）。</li><li>最后按调整后的占比，把总分池切出属于你的<strong>个人和会总配额 <span class='math-inline'>S<sub>总</sub></span></strong>。</li></ul></li></ol>
+<h4>第 2 步：前 5 轮的每轮点数发放（分期到账）</h4>
+<p>和会第 1 轮<strong>不会</strong>把 <span class='math-inline'>S<sub>总</sub></span> 一次性全给你，而是按 <code>PEACE_SCORE_DISTRIBUTION = { 0.2, 0.2, 0.2, 0.2, 0.2 }</code> 发放：</p>
+<ul><li><strong>第 1 ~ 5 轮</strong>：每轮开始时，发给你<strong>个人总配额的 20%</strong>（5 轮正好发满 <code>100%</code>）。</li><li><strong>低分小国提前领完机制</strong>（<code>PEACE_SCORE_MINOR_BOOST_FRACTION = 0.05</code>）：如果本轮全场一共发了 <span class='math-inline'>S<sub>全场本轮</sub></span> 分，每个战胜国本轮至少保底领到 <code>5% × 全场本轮发分</code>（不超过其剩余未领总配额）。所以小国往往在前 1~2 轮就提前把分领光了，但<strong>总分上限不变</strong>。</li><li><strong>未花完的点数</strong>：自动累加结转到下一轮，不会作废。</li></ul>
+<h4>第 3 步：第 6 轮及以后（后续轮次）点数怎么算？</h4>
+<ul><li><strong>第 6 轮起不再发放任何新的基础点数</strong>（彻底移除了老版本“疯狂点跳过刷无限分”的机制）。</li><li>后续轮次你的可用点数变化只来自两件事：<ul><li><strong>上一轮没花完结转下来的余额</strong>；</li><li><strong>竞价冲突（Contest）的折价退款</strong>（<code>PEACE_CONTEST_REFUND_FACTOR = { 1.0, 0.92, 0.84, 0.76 }</code>）：</li><li>如果你和 AI/别人抢同一块地导致冲突，退还给你的点数会按该地块的<strong>冲突轮次</strong>越来越少：</li><li>第 1 次冲突：<strong>退 100%</strong>（不亏）</li><li>第 2 次冲突：<strong>退 92%</strong>（白烧 8%）</li><li>第 3 次冲突：<strong>退 84%</strong>（白烧 16%）</li><li>第 4 次及之后每次冲突：<strong>只退 76%</strong>（每次白烧 24%）</li><li>与此同时，被抢的地块本身还会指数涨价：每冲突 1 轮价格 <strong>×1.20</strong>（<code>PEACE_COST_FACTOR_CONTESTED_BID = 1.20</code>，上限 15 倍）；如果某块地已被别人标下且无人争抢，后面想半路截胡时价格还会额外按轮叠加 <code>1.15 → 1.30 → 1.45 → 1.60</code> 的无人竞价保护加价。</li></ul></li><li><strong>实用技巧</strong>：因为前 5 轮每轮只发 20% 且第 1 次冲突 100% 退款，<strong>第 1 轮优先用便宜的价格把你最想要的核心/傀儡/关键港口或舰队先“插旗占坑”</strong>（利用第 2 轮起别人截胡要吃 <code>1.15×</code> 起的保护加价），千万别和 AI 对同一块无关紧要的地死磕超过 2 轮，否则越抢越烧分。</li></ul>
+</section>
+          <nav class="ch-pager"><a href="ch03-supply.html" class="btn-pill">← Ch03 · 补给与 HQ</a><a href="doctrines.html" class="btn-pill primary">新版学说与 90 子学说浏览器 →</a></nav>
+        </div>
+        <aside class="toc-panel" aria-label="本页目录">
+  <div class="toc-title">本页目录</div>
+  <nav class="toc-list"><a href="#一-空战的核心机制是什么" class="">一、空战的核心机制是什么？</a><a href="#二-空优任务效率受到什么影响" class="">二、空优任务效率受到什么影响？</a><a href="#三-和平谈判的点数-以及后续每轮点数-是怎么算的" class="">三、和平谈判的点数（以及后续每轮点数）是怎么算的？</a></nav>
+</aside>
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted)">🔎</span>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="搜索公式、学说、防空、补给、泡泡、和会、成就或国家..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

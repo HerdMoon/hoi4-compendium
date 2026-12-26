@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陆战伤害公式、多师破防、防空炮定量与泡泡算法 · 钢铁雄心 4 机制典 (v1.20.2.0)</title>
+  <meta name="description" content="Hearts of Iron IV v1.20.2.0 (Operation Postern) 三军配置、陆海空战斗与补给公式、新版学说浏览器与全成就 40 档攻略">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
+  <script defer src="assets/search-index.js?v=20261226a"></script>
+  <script defer src="assets/app.js?v=20261226a"></script>
+  <script defer src="assets/interactive.js?v=20261226a"></script>
+</head>
+<body data-page="ch02">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">Ch02 · 陆战与防空</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">HOI4</div>
+    <div class="brand-meta">
+      <strong>钢铁雄心 4 · 机制典</strong>
+      <small>HOI4 v1.20.2.0 · POSTERN</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 学说 / 成就</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--olive)"></span><span>总览与导览 · Overview</span></a><a href="doctrines.html" class="nav-link"><span class="nav-dot" style="background:var(--p-doctrine)"></span><span>★ 新版学说与 90 子学说浏览器</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>★ 四合一实战公式计算器</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>★ 全成就 40 档交互路线图</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">五大专题 · 源码核验精讲</div>
+    <a href="ch01-meta.html" class="nav-link"><span class="nav-dot" style="background:var(--p-land)"></span><span>01 · 三军编制、装甲与空战交换比</span></a><a href="ch02-land-combat.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-warn)"></span><span>02 · 陆战破防、防空炮与泡泡算法</span></a><a href="ch03-supply.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>03 · 地块补给、指挥部与突破点</span></a><a href="ch04-air-peace.html" class="nav-link"><span class="nav-dot" style="background:var(--p-air)"></span><span>04 · 空战效率与和平谈判点数</span></a><a href="runs-01-10.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>05 · 前十档深度攻略与防废档</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：HOI4 <strong>v1.20.2.0 (Operation Postern)</strong><br>
+    底层直采：<code>00_defines.lua</code> / 14 轨道 90 子学说 / <code>ai_equipment</code> / Steam 220/298 进度
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid">
+        <div class="article-col">
+          <section class="hero-banner">
+  <div class="eyebrow">CHAPTER 02 · LAND COMBAT MATH, AA &amp; BATTLE BUBBLE</div>
+  <h1>陆战伤害公式、多师破防、防空炮定量与泡泡算法</h1>
+  <p class="subtitle">直采 <code>00_defines.lua</code> 拆解每小时组织度/HP 伤害、攻击力乘加算桶表、多师集火消耗共享防御池、陆军防空炮（4.3 阈值 75% CAS 减伤与红空曲线）及省份防空塔定量，并给出战斗泡泡「绿 18 / 红 82 / 绿 86 跳红 31」三大算例。</p>
+  <div class="hero-meta-row"><span class="meta-chip">0.053 组织度伤害系数</span><span class="meta-chip">多师共享防御池破防</span><span class="meta-chip">师级 AA 4.3 吃满 -75% CAS</span><span class="meta-chip">战斗泡泡数字与颜色算例</span></div>
+</section>
+<section class="mech-section" id="intro-box">
+<blockquote class=""><p>所有系数均核验自本地 <code>Operation Postern v1.20.2.0</code> 的 <code>common/defines/00_defines.lua</code>。</p></blockquote>
+<hr>
+</section>
+<section class="mech-section" id="一-100-有效攻击力-不破防-每小时造成多少组织度伤害-box"><h2 id="一-100-有效攻击力-不破防-每小时造成多少组织度伤害">一、 100 有效攻击力（不破防）每小时造成多少组织度伤害？</h2>
+<ul><li><strong>攻击判定次数</strong>：每 <code>10</code> 点有效攻击力 = <code>1</code> 次攻击判定 → <code>100</code> 攻 = <strong><code>10</code> 次/小时</strong>。</li><li><strong>命中概率</strong>：<ul><li><strong>不破防</strong>（被防御/突破完全挡住，<code>BASE_CHANCE_TO_AVOID_HIT = 90</code>）：<strong>10% 命中</strong> → <code>1.0</code> 次命中/小时。</li><li><strong>破防溢出部分</strong>（<code>CHANCE_TO_AVOID_HIT_AT_NO_DEF = 60</code>）：<strong>40% 命中</strong> → <code>4.0</code> 次命中/小时（<strong>4 倍伤害！</strong>）。</li></ul></li><li><strong>单次命中伤害系数</strong>：<ul><li>常规组织度骰子 <code>LAND_COMBAT_ORG_DICE_SIZE = 4</code>（<code>1d4</code>，期望 <strong><code>2.5</code></strong>）</li><li>我方金盾组织度骰子 <code>LAND_COMBAT_ORG_ARMOR_ON_SOFT_DICE_SIZE = 6</code>（<code>1d6</code>，期望 <strong><code>3.5</code></strong>，+40%）</li><li>全局组织度伤害系数 <code>LAND_COMBAT_ORG_DAMAGE_MODIFIER = 0.053</code> <em>(旧版曾为 <code>0.05</code>)</em></li><li>全局血量伤害系数 <code>LAND_COMBAT_STR_DAMAGE_MODIFIER = 0.060</code>（骰子 <code>1d2</code>，期望 <code>1.5</code>）</li></ul></li></ul>
+<h3 id="精确数值速查表-战斗实时面板-100-有效攻击力-无战术修正">精确数值速查表（战斗实时面板 100 有效攻击力，无战术修正）</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">条件</th><th style="text-align:left">公式</th><th style="text-align:center">每小时平均组织度伤害</th></tr></thead><tbody><tr><td style="text-align:left"><strong>常规不破防（双方无金盾）</strong></td><td style="text-align:left"><code>1.0 命中 × 2.5(1d4) × 0.053</code></td><td style="text-align:center"><strong><code>0.1325</code></strong></td></tr><tr><td style="text-align:left"><strong>我方金盾·不破防（敌未破我甲）</strong></td><td style="text-align:left"><code>1.0 命中 × 3.5(1d6) × 0.053</code></td><td style="text-align:center"><strong><code>0.1855</code></strong></td></tr><tr><td style="text-align:left"><strong>敌方金盾·不破防（我穿甲 75%~100% 敌甲）</strong></td><td style="text-align:left"><code>0.1325 × 0.80</code></td><td style="text-align:center"><strong><code>0.1060</code></strong></td></tr><tr><td style="text-align:left"><strong>敌方金盾·不破防（我穿甲 50%~75% 敌甲）</strong></td><td style="text-align:left"><code>0.1325 × 0.65</code></td><td style="text-align:center"><strong><code>0.0861</code></strong></td></tr><tr><td style="text-align:left"><strong>敌方金盾·不破防（我穿甲 &lt; 50% 敌甲）</strong></td><td style="text-align:left"><code>0.1325 × 0.50</code></td><td style="text-align:center"><strong><code>0.0663</code></strong></td></tr><tr><td style="text-align:left"><em>对比：常规<strong>完全破防</strong> 100 攻</em></td><td style="text-align:left"><code>4.0 命中 × 2.5(1d4) × 0.053</code></td><td style="text-align:center"><strong><code>0.5300</code></strong></td></tr><tr><td style="text-align:left"><em>对比：常规不破防 100 攻每小时 <strong>HP 血量伤害</strong></em></td><td style="text-align:left"><code>1.0 命中 × 1.5(1d2) × 0.060</code></td><td style="text-align:center"><strong><code>0.0900</code> HP</strong></td></tr></tbody></table></div>
+<blockquote class="tip"><p>昼夜均摊提示</p><p>夜间自带 <code>BASE_NIGHT_ATTACK_PENALTY = -50%</code>（无夜战科技时）。如果是编制面板白板 100 攻，24 小时昼夜平均约折合 <strong><code>0.099</code></strong> 组织度/小时。</p></blockquote>
+<hr>
+</section>
+<section class="mech-section" id="二-影响攻击力的因素-哪些相加-哪些相乘-box"><h2 id="二-影响攻击力的因素-哪些相加-哪些相乘">二、 影响攻击力的因素：哪些相加，哪些相乘？</h2>
+<p><strong>核心铁律：「同一乘区内部相加，不同独立乘区之间相乘」</strong>。</p>
+<h3 id="第一层-编制面板白板-战前">第一层：编制面板白板（战前）</h3>
+<ol><li><strong>单营科技 + 大纲学说 + 子学说百分比 → 内部相加</strong>，再乘以装备基础值（含 MIO 强化）。</li><li><strong>全师各营与支援连累加 → 相加</strong> 得到白板软/硬攻。</li><li><strong>满编率与燃油 → 相乘</strong>：缺人/缺装备按比例缩水；<strong>断油时耗油装备属性只剩 10%</strong>（<code>OUT_OF_FUEL_EQUIPMENT_MULT = 0.1</code>）。</li></ol>
+<h3 id="第二层-战斗实时有效攻击力-核心乘区">第二层：战斗实时有效攻击力（核心乘区）</h3>
+<p>先按对方硬度加权：<span class='math-inline'>基础攻 = 软攻×(1-敌硬度) + 硬攻×敌硬度</span>，随后<strong>依次相乘</strong>各独立乘区：</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">独立乘区</th><th style="text-align:left">区内计算方式（<strong>相加</strong>）</th><th style="text-align:center">跨区关系</th><th style="text-align:left">典型数值</th></tr></thead><tbody><tr><td style="text-align:left"><strong>① 部队经验</strong></td><td style="text-align:left">单一等级</td><td style="text-align:center"><strong>× 相乘</strong></td><td style="text-align:left"><code>-25% / 0% / +25% / +50% / +75%</code></td></tr><tr><td style="text-align:left"><strong>② 国家修正</strong></td><td style="text-align:left">民族精神 + 高级指挥官 + 核心领土 + 对特定国加成 + 顾问</td><td style="text-align:center"><strong>× 相乘</strong></td><td style="text-align:left">同类相加后再整体乘算</td></tr><tr><td style="text-align:left"><strong>③ 指挥官</strong></td><td style="text-align:left">将军攻(<code>+2.5%/级</code>) + 元帅攻(<code>+1.25%/级</code>) + 将领/元帅兵种特质</td><td style="text-align:center"><strong>× 相乘</strong></td><td style="text-align:left">极高价值独立乘区</td></tr><tr><td style="text-align:left"><strong>④ 规划 / 堑壕</strong></td><td style="text-align:left">进攻吃规划加成；防守吃堑壕（<code>+2%/点</code>）</td><td style="text-align:center"><strong>× 相乘</strong></td><td style="text-align:left">决战计划可达 <code>+60%~100%+</code></td></tr><tr><td style="text-align:left"><strong>⑤ 地形修正</strong></td><td style="text-align:left"><strong>基础地形惩罚 + 全师平均兵种/焰坦/工兵地形加成（相加！）</strong></td><td style="text-align:center"><strong>× 相乘</strong></td><td style="text-align:left">例：山地 <code>-50%</code> + 特战 <code>+35%</code> = <code>-15%</code></td></tr><tr><td style="text-align:left"><strong>⑥ 跨河 / 两栖 / 要塞</strong></td><td style="text-align:left">各自先与部队/工兵/将领对应减免<strong>相加</strong>，再<strong>各自独立相乘</strong></td><td style="text-align:center"><strong>× 各自相乘</strong></td><td style="text-align:left">小河 <code>-30%</code> / 大河 <code>-60%</code> / 两栖 <code>-50%</code> / 要塞 <code>-15%/级</code></td></tr><tr><td style="text-align:left"><strong>⑦ 昼夜与天气</strong></td><td style="text-align:left">夜间 <code>-50%</code> + 夜战科技加成（相加）；泥泞/暴雪等天气独立</td><td style="text-align:center"><strong>× 相乘</strong></td><td style="text-align:left">无夜战科技时夜间 <code>× 0.50</code></td></tr><tr><td style="text-align:left"><strong>⑧ 补给与战局惩罚</strong></td><td style="text-align:left">断补给、被包围(<code>-30%</code>)、多线作战(<code>-50%</code>)、超宽(上限<code>-33%</code>)、堆叠(<code>-2%/师</code>)</td><td style="text-align:center"><strong>× 各自相乘</strong></td><td style="text-align:left">叠负面是连乘雪崩</td></tr><tr><td style="text-align:left"><strong>⑨ 空中支援 / 铁路炮 / 情报</strong></td><td style="text-align:left">CAS 支援加成、敌铁路炮(<code>-15%</code>)、情报优势(上限<code>+15%</code>)</td><td style="text-align:center"><strong>× 各自相乘</strong></td><td style="text-align:left">绿空 CAS 独立乘区</td></tr></tbody></table></div>
+<p><em>(注：敌方制空权 <code>ENEMY_AIR_SUPERIORITY_IMPACT = -35%</code> 削减的是<strong>防御/突破与移速</strong>，让你更易被破防吃 4 倍伤害。)</em></p>
+<h3 id="第三层-命中后结算-再相乘">第三层：命中后结算（再相乘）</h3>
+<ul><li><strong>战斗战术（Tactics）</strong>：每 12 小时轮换，攻防伤害百分比独立相乘。</li><li><strong>金盾 / 穿甲四档阶梯</strong>：我方金盾 <code>× 1.4</code>；敌方金盾 <code>× 0.80 / 0.65 / 0.50</code>。</li></ul>
+<hr>
+</section>
+<section class="mech-section" id="三-交战时组织度有固定减值吗-box"><h2 id="三-交战时组织度有固定减值吗">三、 交战时组织度有固定减值吗？</h2>
+<p><strong>结论：单纯“处于交战状态”本身没有固定的每小时组织度减值。</strong> 参战部队仅会<strong>停止恢复组织度</strong>，掉组织度主要来自敌方地面命中与空军轰炸。但实战中存在 <strong>3 种非敌方地面攻击的额外组织度消耗</strong>：</p>
+<ol><li><strong>移动消耗（<code>HOURLY_ORG_MOVEMENT_IMPACT = -0.2</code>）</strong>：行军、获胜向前推进或撤退时每小时固定 <code>-0.2</code>（受 <code>org_loss_when_moving</code> 与低可靠性影响）；<strong>原地静止防守不吃此惩罚</strong>。</li><li><strong>损耗与断补给（<code>ATTRITION_DAMAGE_ORG = 0.08</code>、<code>SUPPLY_ORG_MAX_CAP = 0.35</code>）</strong>：踩烂地/低补给触发红骷髅损耗会持续扣组织度；彻底断补给直接把组织度上限压到 <strong>35%</strong>。</li><li><strong>敌方空军 CAS 轰炸（<code>LAND_AIR_COMBAT_ORG_DICE_SIZE = 5</code>，<code>LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.035</code>）</strong>：完全无视地面防御/突破/装甲，直接每轮砸掉组织度。</li><li><em>反例</em>：开启 <strong>强攻 / 死守</strong> 指挥技能可免疫常规组织度损失，把伤害转嫁给 HP 血量/装备。</li></ol>
+<hr>
+</section>
+<section class="mech-section" id="四-多个师打-1-个师时-是算总攻击力破防吗-box"><h2 id="四-多个师打-1-个师时-是算总攻击力破防吗">四、多个师打 1 个师时，是算总攻击力破防吗？</h2>
+<p><strong>是的！完全按总攻击力一起消耗那 1 个师的防御。</strong></p>
+<p>具体每小时结算逻辑（<code>00_defines.lua</code>）：</p>
+<ol><li><strong>防御（防守方）和突破（进攻方）是“按小时刷新的共享护盾池”</strong>：<ul><li>假设防守方只有 <strong>1 个师，防御 = 300</strong>。</li><li>进攻方有 <strong>3 个师</strong>，每个师软攻都是 <strong>150</strong>（总攻击力 <strong>450</strong>），因为对面只有这 1 个目标，3 个师的攻击全部砸它身上：</li><li>第 1 个师的 150 攻 → 消耗 150 防御（全吃 10% 命中），还剩 150 防御；</li><li>第 2 个师的 150 攻 → 消耗掉最后 150 防御（全吃 10% 命中），防御归 0；</li><li>第 3 个师的 150 攻 → <strong>对面已无防御可用，全部触发破防暴击（40% 命中，伤害直接 ×4）</strong>！</li><li>下一小时开始，防御池重置回 300，再重新扣一遍。</li></ul></li><li><strong>如果对面有多个师（比如 3 打 3）怎么集火破防？</strong><ul><li>这时就看 <strong>协调性（Coordination）</strong> 和 <code>DAMAGE_SPLIT_ON_FIRST_TARGET = 0.35</code>：每个进攻师会把 <code>35% + 协调性修正</code>（上限 90%）的攻击<strong>集中砸向同一个优先目标</strong>，其余攻击按战宽分摊给其他敌师。这就是为什么多师集火同一个目标能迅速打穿它的防御条。</li></ul></li><li><strong>注意一个关键区别 — 装甲（金盾/穿甲）不叠加！</strong><ul><li><strong>防御破防</strong>：算<strong>所有打向同一个目标的攻击力总和</strong>。</li><li><strong>穿甲判定（Armor vs Piercing）</strong>：<strong>逐个师独立结算</strong>！3 个穿甲只有 20 的步兵师一起打 1 个装甲 50 的坦克师，穿甲不会加起来变成 60，3 个师全都要吃未穿甲减伤。</li></ul></li></ol>
+<hr>
+</section>
+<section class="mech-section" id="五-防空炮-师级防空与省份防空塔-的定量作用-box"><h2 id="五-防空炮-师级防空与省份防空塔-的定量作用">五、 防空炮（师级防空与省份防空塔）的定量作用</h2>
+<p>在《钢铁雄心4》中，“防空炮”分为 <strong>陆军部队防空炮（支援防空连 / 线防空营 / 自行防空 SPAA）</strong> 和 <strong>省份建筑防空塔（State AA）</strong> 两套完全不同的系统。以下是基于您本地 <strong><code>v1.20.2.0</code> <code>00_defines.lua</code> 与 <code>anti_air.txt</code></strong> 实测的<strong>全套定量说明</strong>：</p>
+<hr>
+<h3 id="一-陆军部队防空炮的-4-大定量作用">一、陆军部队防空炮的 4 大定量作用</h3>
+<p>先看 <strong>1 支支援防空连（0 宽，仅需 <code>24</code> 门炮；对空 <code>×0.8</code>、软硬攻 <code>×0.6</code>、穿甲 <code>×1.0</code>）</strong> 的真实白板面板：</p>
+<ul><li><strong>1936 级（AA I）</strong>：对空 <strong><code>15.2</code></strong>｜穿甲 <strong><code>25</code></strong>｜硬攻 <code>4.2</code>｜软攻 <code>1.8</code>｜全连仅 <strong><code>96 IC</code></strong></li><li><strong>1940 级（AA II）</strong>：对空 <strong><code>20.0</code></strong>（叠科技约 <code>24+</code>）｜穿甲 <strong><code>60</code></strong>｜硬攻 <code>6.6</code>｜软攻 <code>2.1</code>｜全连仅 <strong><code>120 IC</code></strong></li><li><strong>1943 级（AA III）</strong>：对空 <strong><code>25.6</code></strong>（叠科技约 <code>35+</code>）｜穿甲 <strong><code>88</code></strong>｜硬攻 <code>9.0</code>｜软攻 <code>2.4</code>｜全连仅 <strong><code>144 IC</code></strong></li></ul>
+<p><em>(线防空营占 1 宽、需 <code>36</code> 门炮，全属性 <code>×1.0</code>，对空 <code>19 / 25 / 32</code>，造价 <code>144 / 180 / 216 IC</code>。)</em></p>
+<h4>作用 ①：直接砍掉敌方 CAS（对地支援机）高达 75% 的伤害【最核心神效！】</h4>
+<ul><li><strong>定量公式</strong>：引擎取该场战斗所有参战师（含预备队）的<strong>平均对空攻击（avg AA）</strong>计算减伤： <code>CAS 减伤率 = min(75%, avg\&lt;sub&gt;AA&lt;/sub&gt; × 0.07 × 2.5) = min(75%, 0.175 × avg\&lt;sub&gt;AA&lt;/sub&gt;)</code> <em>（对应参数：<code>ANTI_AIR_TARGETTING_TO_CHANCE = 0.07</code>、<code>ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR = 2.5</code>、<code>ANTI_AIR_MAXIMUM_DAMAGE_REDUCTION_FACTOR = 0.75</code>）</em></li><li><strong>惊人阈值</strong>：战场师均对空攻击只要达到 <strong><code>4.3</code></strong>（<code>0.75 / 0.175 = 4.29</code>），就<strong>立刻吃满 75% 减伤上限</strong>！</li><li><strong>结论</strong>：只要每个师挂 <strong>1 支最便宜的 1936 支援防空连</strong>（<code>15.2</code> 对空，远超 <code>4.3</code>），敌方 CAS 砸下来的组织度和血量伤害立刻<strong>只剩原来的 25%</strong>！继续往上堆对空，<strong>减伤不会超过 75%</strong>。</li></ul>
+<h4>作用 ②：击落进场轰炸我方的敌方 CAS 飞机【线性成长，无封顶】</h4>
+<ul><li><strong>定量参数</strong>：<code>ANTI_AIR_TARGETTING_TO_CHANCE = 0.07</code>（7% 命中基准）、<code>ANTI_AIR_ATTACK_TO_AMOUNT = 0.005</code>（每点对空攻击对应 <code>0.5%</code> 的单轮最大击落上限比例，按随机骰子与飞机防御结算）。</li><li><strong>结论</strong>：与“减伤在 <code>4.3</code> 就封顶”不同，<strong>击落敌机的数量随对空攻击力持续线性增加</strong>。<ul><li>1 支支援防空连每次交战大约能击落敌方 100 架 CAS 中的 1~3 架；</li><li>如果特化堆到 <code>80~120+</code> 对空（如多营线防空或高对空自行防空 SPAA），能在红空下把敌方无装甲 CAS 联队快速打残。</li></ul></li><li><em>注意：部队防空炮<strong>只打进场轰炸的 CAS/战术轰炸机</strong>，<strong>不会</strong>击落头顶只挂“制空权”任务的战斗机。</em></li></ul>
+<h4>作用 ③：按递减曲线抵消“红空（敌方制空权）”对防御/突破的惩罚</h4>
+<ul><li><strong>红空基础惩罚</strong>：敌方 100% 制空权时，我方陆军<strong>防御与突破 <code>-35%</code></strong>（<code>ENEMY_AIR_SUPERIORITY_IMPACT = -0.35</code>），移速 <code>-30%</code>。</li><li><strong>定量抵消公式</strong>：最高可抵消红空惩罚的 <strong><code>75%</code></strong>（即把 <code>-35%</code> 压回 <code>-8.75%</code>），但遵循边际递减曲线（<code>ENEMY_AIR_SUPERIORITY_DEFENSE = 0.75</code>、<code>STEEPNESS = 625</code>）： <code>红空惩罚抵消比例 = 75% × (AA&lt;sup&gt;1.5&lt;/sup&gt;) / (AA&lt;sup&gt;1.5&lt;/sup&gt; + 625)</code></li></ul>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:center">全师总对空攻击（AA）</th><th style="text-align:center">抵消红空惩罚比例</th><th style="text-align:center">满红空 <code>-35%</code> 实际变为</th><th style="text-align:left">常见对应配置</th></tr></thead><tbody><tr><td style="text-align:center"><strong><code>15.2</code></strong></td><td style="text-align:center"><code>6.5%</code></td><td style="text-align:center"><strong><code>-32.7%</code></strong></td><td style="text-align:left">1 支 1936 支援防空连</td></tr><tr><td style="text-align:center"><strong><code>30</code></strong></td><td style="text-align:center"><code>15.6%</code></td><td style="text-align:center"><strong><code>-29.5%</code></strong></td><td style="text-align:left">1 支 1943 满科技支援防空连</td></tr><tr><td style="text-align:center"><strong><code>60</code></strong></td><td style="text-align:center"><code>32.0%</code></td><td style="text-align:center"><strong><code>-23.8%</code></strong></td><td style="text-align:left">支援防空 + 1~2 营线防空 / 普通 SPAA</td></tr><tr><td style="text-align:center"><strong><code>120</code></strong></td><td style="text-align:center"><code>50.8%</code></td><td style="text-align:center"><strong><code>-17.2%</code></strong></td><td style="text-align:left">特化高对空 SPAA 师</td></tr></tbody></table></div>
+<ul><li><strong>结论</strong>：单靠 1 支支援防空连对“红空 <code>-35%</code> 防御/突破惩罚”的缓解很有限；如果想在<strong>彻底放弃空军（纯红空）</strong>的情况下顶住进攻，才需要往主力师里塞高对空 <strong>自行防空（SPAA）</strong>。</li></ul>
+<h4>作用 ④：极低成本白嫖对地穿甲（Piercing）与硬攻</h4>
+<ul><li>陆战全师穿甲 = <code>40% × 最高穿甲营 + 60% × 全师平均穿甲</code>；</li><li>仅 <code>96~144 IC</code> 的支援防空连提供 <strong><code>25 / 60 / 88</code> 穿甲</strong> 与 <strong><code>4.2 / 6.6 / 9.0</code> 硬攻</strong>——前期单靠支援防空连就能直接击穿 AI 的轻坦与装甲车，中期 1940 级（60 穿）就能让 AI 中坦吃不到 50% 金盾满减伤，省掉专门出反坦克炮的产线！</li></ul>
+<hr>
+<h3 id="二-省份建筑防空塔-state-aa-每州最高-5-级-的-3-大定量作">二、省份建筑防空塔（State AA，每州最高 5 级）的 3 大定量作用</h3>
+<blockquote class="warn"><p>⚠️ <strong>常见误区</strong>：省份防空塔<strong>不保护前线陆军免受 CAS 轰炸</strong>，也不加陆军面板！它只对<strong>战略轰炸、后勤袭击与领空争夺</strong>生效：</p></blockquote>
+<ol><li><strong>减免战略轰炸 / 后勤打击的建筑破坏</strong>：<code>AA_INDUSTRY_AIR_DAMAGE_FACTOR = -0.12</code> → <strong>每 1 级固定减伤 <code>12%</code></strong>，修满 <strong>5 级直接减伤 <code>60%</code></strong>。</li><li><strong>击落轰炸该州的敌方轰炸机 / 后勤打击机</strong>：每次空袭该州均触发防空塔开火拦截（<code>ANTI_AIR_PLANE_DAMAGE_CHANCE = 0.1</code>、<code>ANTI_AIR_PLANE_DAMAGE_FACTOR = 0.8</code>），5 级防空塔能大幅提高敌方战略轰炸的持续战损。</li><li><strong>直接扣减敌方在该空域的制空权点数</strong>：<code>ANTI_AIR_SUPERIORITY_MULT = 5.0</code> → <strong>每 1 级扣除敌方 <code>5</code> 点制空权值</strong>（每州 5 级 = <code>-25</code> 点）。</li></ol>
+<hr>
+<h3 id="💡-一句话实战配兵结论">💡 一句话实战配兵结论</h3>
+<ul><li><strong>所有常规师必挂 1 支支援防空连</strong>：只花 <strong><code>96~120 IC</code>（0 宽）</strong> 就直接吃满 <strong>-75% CAS 减伤封顶 + 免费击穿前期轻/中坦 + 持续击落敌方 CAS</strong>，全游戏性价比最高。</li><li><strong>除非完全放弃空军要在纯红空下硬推</strong>，否则不必往步兵里塞线防空营；真要红空硬刚，给装甲/突击主力配 <strong>1 营高对空自行防空（SPAA）</strong> 来压低 <code>-35%</code> 红空惩罚并绞杀敌方 CAS。</li></ul>
+<hr>
+</section>
+<section class="mech-section" id="六-战斗泡泡-battle-bubble-数字与颜色的底层算法-box"><h2 id="六-战斗泡泡-battle-bubble-数字与颜色的底层算法">六、 战斗泡泡（Battle Bubble）数字与颜色的底层算法</h2>
+<p>先说个前提：<strong>泡泡的具体 UI 算法是写死在 C++ 引擎里的</strong>，并没有像陆战伤害系数（<code>0.053</code> / <code>0.060</code>）那样把完整公式开放到脚本文件。</p>
+<p>在本地 <code>00_defines.lua</code> 里只暴露了两个权重参数，以及 <code>combat_l_english.yml</code> 里能看到引擎输出的 3 项结果：</p>
+<ul><li><code>COMBAT_VALUE_ORG_IMPORTANCE = 1</code>（总组织度在师战力评估里的权重）</li><li><code>COMBAT_VALUE_STR_IMPORTANCE = 1</code>（总兵力/HP 在师战力评估里的权重）</li><li>引擎输出：<strong>当前实力平衡（数字）</strong>、<strong>胜负趋势（颜色）</strong>、<strong>预计剩余战斗天数</strong>。</li></ul>
+<p>结合引擎参数和社区实测，泡泡本质上是把<strong>两个互相独立的计算结果</strong>塞进了同一个圆圈里：</p>
+<hr>
+<h3 id="1.-数字-1-99-前排剩余“战力-组织度盘子”的占比-看现状">1. 数字（1–99）：前排剩余“战力/组织度盘子”的占比（看现状）</h3>
+<p>统计对象主要是<strong>当前在战场宽度内交火的前排部队</strong>（<strong>不含</strong>后排还在排队的预备队）。</p>
+<p>引擎先把双方前排所有师的当前剩余战斗力（以<strong>当前剩余组织度</strong>为主，叠加兵力/HP 比例与战力修正）汇总成 <span class='math-inline'>V<sub>我</sub></span> 和 <span class='math-inline'>V<sub>敌</sub></span>，泡泡数字本质上就是我方的占比：</p>
+<div class="formula-box">泡泡数字 ≈ (V<sub>我</sub>) / (V<sub>我</sub> + V<sub>敌</sub>) × 100</div>
+<ul><li>战斗进行中钳制在 <code>1–99</code>；对面所有前排组织度打空且无人补位 → 归 <code>100</code> 胜利；我方全部打空 → 归 <code>0</code> 失败。</li><li>所以开战第一小时的数字<strong>完全取决于双方前排初始组织度总量有多悬殊</strong>，并不代表谁强谁弱。</li></ul>
+<hr>
+<h3 id="2.-颜色-绿-黄-红-双方“打空所需时间”的对比-看趋势">2. 颜色（绿 / 黄 / 红）：双方“打空所需时间”的对比（看趋势）</h3>
+<p>引擎会记录近期每小时双方前排的组织度消耗速率 <span class='math-inline'>r<sub>我</sub></span>、<span class='math-inline'>r<sub>敌</sub></span>（做平滑处理，避免单小时骰子抖动），然后估算双方各自还能撑多久：</p>
+<div class="formula-box">T<sub>我能撑</sub> = (我方前排剩余组织度) / (r<sub>我</sub>), &nbsp;&nbsp; T<sub>敌能撑</sub> = (敌方前排剩余组织度) / (r<sub>敌</sub>)</div>
+<blockquote class=""><p>这也是把鼠标悬停在战斗界面中间进度条上时，提示<strong>“预计战斗还将持续 X 天”</strong>的由来——取两者中更早崩溃的那个时间。</p></blockquote>
+<p>颜色看的就是谁先归零（等价于判断<strong>泡泡数字接下来是往上涨还是往下掉</strong>）：</p>
+<ul><li><strong>绿色</strong>：<span class='math-inline'>T<sub>敌能撑</sub> &lt; T<sub>我能撑</sub></span> → 对面会先被打空，数字正在<strong>往上涨</strong>。</li><li><strong>红色</strong>：<span class='math-inline'>T<sub>我能撑</sub> &lt; T<sub>敌能撑</sub></span> → 我方会先被打空，数字正在<strong>往下掉</strong>。</li><li><strong>黄色</strong>：两者很接近，或双方掉组织度都极慢（僵持难分胜负）。</li></ul>
+<hr>
+<h3 id="3.-三个具体算例-一下就能看懂所有“反直觉”现象">3. 三个具体算例，一下就能看懂所有“反直觉”现象</h3>
+<h4>算例 A：为什么会有“绿 18”？（精锐装甲师撞步兵墙）</h4>
+<ul><li><strong>我方前排</strong>：1 个装甲师，剩余组织度 <code>40</code>，有金盾+高突破，每小时只掉 <code>0.5</code> → 能撑 <code>40 / 0.5 = 80 小时</code>。</li><li><strong>敌方前排</strong>：3 个填线步兵，总剩余组织度 <code>180</code>，被高软攻破防，每小时合计掉 <code>6</code> → 只能撑 <code>180 / 6 = 30 小时</code>。</li><li><strong>泡泡结果</strong>：<ul><li>数字：<span class='math-inline'>40 / (40 + 180) ≈ <strong>18</strong></span></li><li>颜色：对面 <code>30h</code> 崩，我方能撑 <code>80h</code> → <strong>绿色</strong></li></ul></li><li>于是开战瞬间显示 <strong>绿 18</strong>，接着你会看着数字一路 <code>18 → 35 → 60 → 85 → 99</code> 推平。</li></ul>
+<h4>算例 B：为什么会有“红 82”？（填线步兵被坦克+CAS狂炸）</h4>
+<ul><li>把上面条件反过来：你前排 3 个满组织度步兵（总组织度 <code>180</code>），但每小时掉 <code>9</code>（<code>20h</code> 崩）；对面 1 个坦克师组织度 <code>40</code>，每小时掉 <code>0.8</code>（<code>50h</code> 崩）。</li><li>开战瞬间显示 <strong>红 82</strong>（你现在组织度总量比对面多得多，但掉得太快马上要崩），随后一路 <code>82 → 60 → 30 → 溃退</code>。</li></ul>
+<h4>算例 C：为什么“绿 86”会突然瞬间跳成“红 31”？（预备队进场）</h4>
+<ul><li>因为泡泡<strong>主要算前排</strong>，不算还没挤进战宽的后排。</li><li>对面前排只剩 1 个残血师（剩余组织度 <code>10</code>），我方还有 <code>60</code> → 显示 <strong>绿 86</strong>。</li><li>下一小时，敌方后排 2 个满编师增援成功进前排，瞬间多出 <code>+120</code> 组织度：<ul><li>分母暴涨：<span class='math-inline'>60 / (60 + 130) ≈ <strong>31</strong></span></li><li>敌方火力瞬间翻倍，我方掉血变快 → 泡泡一秒内从 <strong>绿 86</strong> 翻成 <strong>红 31</strong>。</li></ul></li></ul>
+<hr>
+<h3 id="实战看泡泡的-3-条要点">实战看泡泡的 3 条要点</h3>
+<ol><li><strong>颜色和数字走向 &gt; 绝对数值</strong>：持续上涨的 <strong>绿 25</strong> 通常稳赢，持续下跌的 <strong>红 75</strong> 通常要输。</li><li><strong>小心“绿 80 骗局”</strong>：打坚城或人海时一定要点开战斗面板看对面<strong>后排预备队队列</strong>，如果对面满编后备师源源不断进场轮战，绿 80 会反复被拉回黄/红。</li><li><strong>绿泡 ≠ 不亏装备</strong>：因为数字和颜色都以<strong>组织度</strong>为主导，纯步兵靠高组织度硬推高软攻守军时，即使一路绿泡推进，实际装备和人力战损（棕条）也可能血亏。</li></ol>
+</section>
+          <nav class="ch-pager"><a href="ch01-meta.html" class="btn-pill">← Ch01 · 三军配置</a><a href="ch03-supply.html" class="btn-pill primary">Ch03 · 补给、HQ 与突破点 →</a></nav>
+        </div>
+        <aside class="toc-panel" aria-label="本页目录">
+  <div class="toc-title">本页目录</div>
+  <nav class="toc-list"><a href="#一-100-有效攻击力-不破防-每小时造成多少组织度伤害" class="">一、 100 有效攻击力（不破防）每小时造成多少组织度伤害？</a><a href="#精确数值速查表-战斗实时面板-100-有效攻击力-无战术修正" class="toc-sub">精确数值速查表（战斗实时面板 100 有效攻击力，无战术修正）</a><a href="#二-影响攻击力的因素-哪些相加-哪些相乘" class="">二、 影响攻击力的因素：哪些相加，哪些相乘？</a><a href="#第一层-编制面板白板-战前" class="toc-sub">第一层：编制面板白板（战前）</a><a href="#第二层-战斗实时有效攻击力-核心乘区" class="toc-sub">第二层：战斗实时有效攻击力（核心乘区）</a><a href="#第三层-命中后结算-再相乘" class="toc-sub">第三层：命中后结算（再相乘）</a><a href="#三-交战时组织度有固定减值吗" class="">三、 交战时组织度有固定减值吗？</a><a href="#四-多个师打-1-个师时-是算总攻击力破防吗" class="">四、多个师打 1 个师时，是算总攻击力破防吗？</a><a href="#五-防空炮-师级防空与省份防空塔-的定量作用" class="">五、 防空炮（师级防空与省份防空塔）的定量作用</a><a href="#一-陆军部队防空炮的-4-大定量作用" class="toc-sub">一、陆军部队防空炮的 4 大定量作用</a><a href="#二-省份建筑防空塔-state-aa-每州最高-5-级-的-3-大定量作" class="toc-sub">二、省份建筑防空塔（State AA，每州最高 5 级）的 3 大定量作用</a><a href="#💡-一句话实战配兵结论" class="toc-sub">💡 一句话实战配兵结论</a><a href="#六-战斗泡泡-battle-bubble-数字与颜色的底层算法" class="">六、 战斗泡泡（Battle Bubble）数字与颜色的底层算法</a><a href="#1.-数字-1-99-前排剩余“战力-组织度盘子”的占比-看现状" class="toc-sub">1. 数字（1–99）：前排剩余“战力/组织度盘子”的占比（看现状）</a><a href="#2.-颜色-绿-黄-红-双方“打空所需时间”的对比-看趋势" class="toc-sub">2. 颜色（绿 / 黄 / 红）：双方“打空所需时间”的对比（看趋势）</a><a href="#3.-三个具体算例-一下就能看懂所有“反直觉”现象" class="toc-sub">3. 三个具体算例，一下就能看懂所有“反直觉”现象</a><a href="#实战看泡泡的-3-条要点" class="toc-sub">实战看泡泡的 3 条要点</a></nav>
+</aside>
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted)">🔎</span>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="搜索公式、学说、防空、补给、泡泡、和会、成就或国家..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

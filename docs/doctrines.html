@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新版学说与 90 子学说浏览器 · 钢铁雄心 4 机制典 (v1.20.2.0)</title>
+  <meta name="description" content="Hearts of Iron IV v1.20.2.0 (Operation Postern) 三军配置、陆海空战斗与补给公式、新版学说浏览器与全成就 40 档攻略">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
+  <script defer src="assets/search-index.js?v=20261226a"></script>
+  <script defer src="assets/doctrines-data.js?v=20261226a"></script>
+  <script defer src="assets/app.js?v=20261226a"></script>
+  <script defer src="assets/interactive.js?v=20261226a"></script>
+</head>
+<body data-page="doctrines">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">新版学说浏览器</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">HOI4</div>
+    <div class="brand-meta">
+      <strong>钢铁雄心 4 · 机制典</strong>
+      <small>HOI4 v1.20.2.0 · POSTERN</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 学说 / 成就</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--olive)"></span><span>总览与导览 · Overview</span></a><a href="doctrines.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-doctrine)"></span><span>★ 新版学说与 90 子学说浏览器</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>★ 四合一实战公式计算器</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>★ 全成就 40 档交互路线图</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">五大专题 · 源码核验精讲</div>
+    <a href="ch01-meta.html" class="nav-link"><span class="nav-dot" style="background:var(--p-land)"></span><span>01 · 三军编制、装甲与空战交换比</span></a><a href="ch02-land-combat.html" class="nav-link"><span class="nav-dot" style="background:var(--p-warn)"></span><span>02 · 陆战破防、防空炮与泡泡算法</span></a><a href="ch03-supply.html" class="nav-link"><span class="nav-dot" style="background:var(--p-supply)"></span><span>03 · 地块补给、指挥部与突破点</span></a><a href="ch04-air-peace.html" class="nav-link"><span class="nav-dot" style="background:var(--p-air)"></span><span>04 · 空战效率与和平谈判点数</span></a><a href="runs-01-10.html" class="nav-link"><span class="nav-dot" style="background:var(--p-ach)"></span><span>05 · 前十档深度攻略与防废档</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：HOI4 <strong>v1.20.2.0 (Operation Postern)</strong><br>
+    底层直采：<code>00_defines.lua</code> / 14 轨道 90 子学说 / <code>ai_equipment</code> / Steam 220/298 进度
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+          <section class="hero-banner">
+  <div class="eyebrow">DOCTRINES EXPLORER · v1.20.2.0 (OPERATION POSTERN)</div>
+  <h1>新版学说体系与全部 90 个子学说条件浏览器</h1>
+  <p class="subtitle">完整直采本地 <code>common/doctrines/</code> 源码与简体中文词条。系统拆解 <strong>母学说（主要学说）→ 轨道（学说线）→ 子学说 → 精通度（Mastery）→ 里程碑（Milestone）</strong> 的联动关系，并支持按领域、轨道、触发条件与精通覆写交互筛选全部 <strong>14 条轨道 / 90 个子学说</strong>。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">陆军：4 母学说 · 4 轨道 · 32 子学说</span>
+    <span class="meta-chip">空军：3 母学说 · 4 轨道 · 25 子学说</span>
+    <span class="meta-chip">海军：3 母学说 · 4 轨道 · 25 子学说</span>
+    <span class="meta-chip">特种：2 母学说 · 2 轨道 · 8 子学说</span>
+  </div>
+</section>
+
+<section class="mech-section" id="doc-mechanics">
+  <h2>一、新版学说运作机制与母子学说关系</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>1. 母学说与子学说如何联动？</h3>
+      <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">
+        <li><strong>母学说（Grand Doctrine）</strong>：花经验激活（陆/海/空 <code>100 XP</code>，特种 <code>60 XP</code>），同领域互斥。提供初始加成，并开放下属全部轨道。<strong>同一领域的不同母学说开放相同轨道，可自由混搭任意子学说。</strong></li>
+        <li><strong>子学说（Subdoctrine）</strong>：插入对应轨道，激活后不再花经验逐级点，而是靠指定兵种作战/训练积累<strong>精通度</strong>自动解锁后续 4–5 级奖励（默认每级 <code>100</code>，满级 <code>500</code>；人民民兵 <code>4×50=200</code>；特种 <code>5×60=300</code>）。</li>
+        <li><strong>里程碑（Milestone）</strong>：当某条轨道的子学说刷满全部精通时，自动解锁<strong>当前母学说</strong>在该轨道对应的终极里程碑奖励（例如陆军各母学说的 <code>+1 编制列</code>）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>2. 精通度流速、精通银行与切换惩罚</h3>
+      <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">
+        <li><strong>实战人力标尺</strong>：<code>100,000 / 轨道倍率</code> 后边际递减；单轨道每月硬上限 <strong>40 点</strong>（刷满 500 至少需 12.5 个月）。</li>
+        <li><strong>训练 / 海军任务折减</strong>：演习效率仅实战 <strong>10%</strong>；海军非海战任务：破交 <code>30%</code>、巡逻/护航/布扫雷 <code>20%</code>、主力舰队 <code>5%</code>。</li>
+        <li><strong>三大外挂加速</strong>：派<strong>军事武官</strong>白嫖驻在国单位精通的 <strong>10%</strong>；<strong>阵营共享</strong>基础 <code>+10/月</code> + 每战区司令 <code>+2/月</code>；战区司令按 <code>(攻+防)×1%</code> 额外转化。</li>
+        <li><strong>精通银行 &amp; 切换惩罚</strong>：空轨/满轨时按 <strong>25%</strong> 存入银行（上限 <code>200</code>），换子学说时直接注入；<strong>但切换母学说会重置该领域全部精通度！</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="land-grand-table">陆军 4 大母学说初始加成与 4 条轨道里程碑对照</h3>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>母学说（100 陆军经验）</th><th>初始激活增益</th><th>步兵线里程碑</th><th>炮兵与支援线里程碑</th><th>装甲线里程碑</th><th>作战线里程碑</th></tr></thead>
+    <tbody>
+      <tr><td><strong>机动作战</strong></td><td>计划速度 +20%，陆军移速 +10%，战术<code>出其不意</code></td><td>移动组织度损失 -15%，增援率 +2%，战术<code>迟滞</code></td><td>计划速度 +10%，低组织度损耗 -10%，战术<code>压倒性火力</code></td><td><strong>+1 编制列</strong>，全军突破 +15%，战术<code>闪电战</code></td><td>计划速度 +20%，团级支援营组织度 +10 / 突破 +10%，战术<code>反手一击</code></td></tr>
+      <tr><td><strong>优势火力</strong></td><td>线炮软攻 +10%，支援炮软攻 +5%，战术<code>压倒性火力</code></td><td>补给消耗 -10%，战术<code>弹性防御</code></td><td><strong>+1 编制列</strong>，支援连组织度 +10，计划衰减 -10%，战术<code>弹幕</code></td><td>全军恢复率 +0.1，团级支援营软/硬攻 +5%，战术<code>迟滞</code></td><td>全军恢复率 +0.2，计划衰减 -10%，战术<code>战术撤退</code></td></tr>
+      <tr><td><strong>决战计划</strong></td><td>计划上限 +10%，每日指挥点 +0.25，战术<code>计划进攻</code></td><td><strong>+1 编制列</strong>，堑壕上限 +5%，战术<code>弹性防御</code></td><td>协调性 +10%，团级支援营防御 +10% / 堑壕 +0.2，战术<code>压倒性火力</code></td><td>增援率 +2%，战术<code>突破</code></td><td>协调性 +10%，指挥点上限 +30</td></tr>
+      <tr><td><strong>人海突击</strong></td><td>无补给缓冲 +48h，缺补给惩罚 -15%，战术<code>无情突击</code></td><td>步兵营战宽 <strong>-0.2</strong>，团级支援营补给 -0.02 / 恢复率 +0.1，战术<code>人海战术</code></td><td><strong>+1 编制列</strong>，增援率 +2%，战术<code>弹性防御</code></td><td>增援率 +2%，战术<code>压倒性火力</code></td><td>伤亡周战支 +0.1%，最低训练度 -10%，补给消耗 -15%，战术<code>反手一击</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="other-grand-table">空军 / 海军 / 特种部队母学说速览</h3>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>领域</th><th>母学说</th><th>前置与花费</th><th>初始增益与核心里程碑倾向</th></tr></thead>
+    <tbody>
+      <tr><td>空军</td><td><strong>战略破坏</strong></td><td>无前置 · 100 空军 XP</td><td>初始护航 +25%、战略轰炸 +20%；里程碑强化战斗机机动/拦截、战轰防御与轰炸、重战机动</td></tr>
+      <tr><td>空军</td><td><strong>战场支援</strong></td><td>无前置 · 100 空军 XP</td><td>初始空优探测 +15%、CAS 效率 +20%；里程碑强化王牌生成、地面空优加成 +15%、CAS 在场率/机动 +20%</td></tr>
+      <tr><td>空军</td><td><strong>连续作战</strong></td><td>无前置 · 100 空军 XP</td><td>初始拦截探测 +20%、空优任务效率 +10%；里程碑强化战斗机机动 +10%/经验 +15%、战轰隐蔽 -40%、战术轰炸 +20%</td></tr>
+      <tr><td>海军</td><td><strong>存在舰队</strong></td><td>无前置 · 100 海军 XP</td><td>初始战列舰组织度 +15、主力舰防御 +10%；里程碑强化主力舰攻击/出击省组织度、防空、护航、布雷</td></tr>
+      <tr><td>海军</td><td><strong>贸易封锁</strong></td><td>无前置 · 100 海军 XP</td><td>初始潜艇组织度 +10/探测 +10%、破交 +15%；里程碑强化潜艇鱼雷与隐蔽、海军探测、航母出击 +30%</td></tr>
+      <tr><td>海军</td><td><strong>基地打击</strong></td><td>无前置 · 100 海军 XP</td><td>初始航母组织度 +20、港口袭击 +40%；里程碑强化航母出击 +30%/舰载机机动 +10%/过载惩罚 -10%</td></tr>
+      <tr><td>特种</td><td><strong>扩大特种部队</strong></td><td>任一特种科技 · 60 陆军 XP</td><td>初始特种上限 +4%、训练时间 -20%；两条轨道里程碑合计再给 +8% 特种上限、+5% 软攻、+5 组织度</td></tr>
+      <tr><td>特种</td><td><strong>精英特种部队</strong></td><td>任一特种科技 · 60 陆军 XP</td><td>初始特种组织度 +10、断补缓冲 +24h；两条轨道里程碑合计给冷热适应 +20%、软攻 +10%、突破/防御 +5%、上限 +4%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="mech-section" id="doctrine-explorer">
+  <h2>二、全部 14 轨道增益条件 &amp; 90 子学说交互浏览器</h2>
+  <div id="doc-folder-tabs" class="tab-bar"></div>
+  <h3 style="margin-top:8px">当前领域轨道精通度增益条件</h3>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>轨道名称</th><th>默认贡献兵种 / 装备</th><th>人力倍率</th><th>满效递减参考人力</th><th>轨道激活条件</th></tr></thead>
+    <tbody id="doc-tracks-tbody"></tbody>
+  </table></div>
+
+  <h3 style="margin-top:18px">子学说卡片检索（触发条件 · 精通源 · 阶段奖励）</h3>
+  <div class="filter-bar">
+    <select id="doc-track-select" class="select-ctrl"></select>
+    <input id="doc-search-input" class="input-ctrl" type="search" placeholder="搜索子学说名称、特殊项目、科技、兵种或奖励名称...">
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+      <input id="doc-only-special" type="checkbox"> 仅看有特殊前置 / 精通覆写 / 互斥
+    </label>
+  </div>
+  <div id="doc-count-label" style="font-size:12.5px;color:var(--ink-muted);margin-bottom:6px"></div>
+  <div id="doc-sub-grid" class="doc-grid"></div>
+</section>
+
+          
+        </div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted)">🔎</span>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="搜索公式、学说、防空、补给、泡泡、和会、成就或国家..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

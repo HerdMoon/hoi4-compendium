@@ -1,0 +1,2946 @@
+{
+  "version": "1.20.2.0 (Operation Postern)",
+  "defines": {
+    "DEFAULT_REWARD_MASTERY": 100,
+    "BASE_MASTERY_GAIN_TARGET_MANPOWER": 100000,
+    "TRAINING_MASTERY_GAIN_FACTOR": 0.1,
+    "MAX_MONTHLY_MASTERY_GAIN": 40,
+    "MASTERY_BANK_CONVERSION_RATE": 0.25,
+    "MASTERY_BANK_MAX": 200,
+    "MILITARY_ATTACHE_MASTERY_TRANSFER_FACTOR": 0.1,
+    "DOCTRINE_SHARING_BASE_MASTERY_GAIN_MONTHLY": 10,
+    "DOCTRINE_SHARING_MONTHLY_MASTERY_GAIN_PER_COMMANDER": 2,
+    "THEATER_COMMANDER_UNITS_MASTERY_GAIN_FACTOR_PER_SKILL": 0.01
+  },
+  "tracks": [
+    {
+      "id": "infantry",
+      "folder": "land",
+      "name": "步兵",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 1.0,
+        "units": [
+          "所有步兵类（步/摩/机/特）",
+          "骑兵类"
+        ],
+        "summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）"
+      }
+    },
+    {
+      "id": "combat_support",
+      "folder": "land",
+      "name": "炮兵与战斗支援",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 8.0,
+        "units": [
+          "线炮营",
+          "炮兵类",
+          "支援连"
+        ],
+        "summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）"
+      }
+    },
+    {
+      "id": "armor",
+      "folder": "land",
+      "name": "装甲",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 10.0,
+        "units": [
+          "坦克类",
+          "全装甲类",
+          "装甲车营"
+        ],
+        "summary": "坦克类 + 全装甲类 + 装甲车营（倍率 10×）"
+      }
+    },
+    {
+      "id": "operations",
+      "folder": "land",
+      "name": "作战",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 0.7,
+        "units": [
+          "全陆军部队"
+        ],
+        "summary": "全陆军部队（倍率 0.7×）"
+      }
+    },
+    {
+      "id": "fighter_aircraft",
+      "folder": "air",
+      "name": "战斗机",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 8.0,
+        "units": [
+          "战斗机",
+          "截击机"
+        ],
+        "summary": "战斗机 + 截击机（倍率 8×）"
+      }
+    },
+    {
+      "id": "strike_aircraft",
+      "folder": "air",
+      "name": "攻击机",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 8.0,
+        "units": [
+          "近距支援机（CAS）",
+          "海军轰炸机",
+          "神风特攻机"
+        ],
+        "summary": "近距支援机（CAS） + 海军轰炸机 + 神风特攻机（倍率 8×）"
+      }
+    },
+    {
+      "id": "medium_aircraft",
+      "folder": "air",
+      "name": "中型飞机",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 8.0,
+        "units": [
+          "战术轰炸机",
+          "重型战斗机",
+          "侦察机"
+        ],
+        "summary": "战术轰炸机 + 重型战斗机 + 侦察机（倍率 8×）"
+      }
+    },
+    {
+      "id": "heavy_aircraft",
+      "folder": "air",
+      "name": "重型飞机",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 6.0,
+        "units": [
+          "战略轰炸机",
+          "海上巡逻机"
+        ],
+        "summary": "战略轰炸机 + 海上巡逻机（倍率 6×）"
+      }
+    },
+    {
+      "id": "capital_ships",
+      "folder": "naval",
+      "name": "主力舰",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 2.0,
+        "units": [
+          "主力舰（BB/BC/CA）"
+        ],
+        "summary": "主力舰（BB/BC/CA）（倍率 2×）"
+      }
+    },
+    {
+      "id": "carriers",
+      "folder": "naval",
+      "name": "航空母舰",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 5.0,
+        "units": [
+          "航空母舰"
+        ],
+        "summary": "航空母舰（倍率 5×）"
+      }
+    },
+    {
+      "id": "screens",
+      "folder": "naval",
+      "name": "屏卫舰",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 1.0,
+        "units": [
+          "屏卫舰（CL/DD）"
+        ],
+        "summary": "屏卫舰（CL/DD）（倍率 1×）"
+      }
+    },
+    {
+      "id": "submarines",
+      "folder": "naval",
+      "name": "潜艇",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 3.0,
+        "units": [
+          "潜艇"
+        ],
+        "summary": "潜艇（倍率 3×）"
+      }
+    },
+    {
+      "id": "special_forces_first",
+      "folder": "special_forces",
+      "name": "特种部队（第 1 轨道）",
+      "active_note": "选定母学说即激活",
+      "mastery": {
+        "multiplier": 6.0,
+        "units": [
+          "特种部队"
+        ],
+        "summary": "特种部队（倍率 6×）"
+      }
+    },
+    {
+      "id": "special_forces_second",
+      "folder": "special_forces",
+      "name": "特种部队（第 2 轨道）",
+      "active_note": "需拥有第 2 个特种部队学说槽位（sf_trees > 1，来自国策）",
+      "mastery": {
+        "multiplier": 6.0,
+        "units": [
+          "特种部队"
+        ],
+        "summary": "特种部队（倍率 6×）"
+      }
+    }
+  ],
+  "subdoctrines": [
+    {
+      "id": "air_subdoctrine_fighter_homeland_defense",
+      "folder": "air",
+      "tracks": [
+        "fighter_aircraft"
+      ],
+      "track_name": "战斗机",
+      "name": "国土空中防御",
+      "desc": "为了有效进行战争，我们的工业和基础设施必须不惜一切代价免遭战略轰炸。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "大翼战术",
+        "对空预警系统",
+        "飞行员导师帮带",
+        "击杀榜竞赛",
+        "高效地勤"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战斗机 + 截击机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_escort_fighter",
+      "folder": "air",
+      "tracks": [
+        "fighter_aircraft"
+      ],
+      "track_name": "战斗机",
+      "name": "中程护航",
+      "desc": "为了让我们的攻击机能够不受阻碍地执行任务，必须有战斗机提供紧密支援，以清除空中的敌机。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "空中掩护",
+        "主动空中扫荡",
+        "定期发动机大修",
+        "敌方空域压制",
+        "接续空中进攻"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战斗机 + 截击机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_fighter_bombers",
+      "folder": "air",
+      "tracks": [
+        "fighter_aircraft"
+      ],
+      "track_name": "战斗机",
+      "name": "战斗轰炸机",
+      "desc": "当不需要在空中与敌人缠斗时，我们的战斗机可以将重点转向打击地面目标，以支援陆军。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "空地通信频道",
+        "战场徘徊",
+        "广泛事后评估",
+        "多用途作战能力",
+        "夜间飞行经验"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战斗机 + 截击机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [
+        "By Blood Alone"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_tactical_flexibility",
+      "folder": "air",
+      "tracks": [
+        "fighter_aircraft"
+      ],
+      "track_name": "战斗机",
+      "name": "空域主导权",
+      "desc": "专注于旨在夺取制空权的进攻性空对空作战战术。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "松散编队",
+        "非预测空巡模式",
+        "高效搜救组织",
+        "高俯急爬战术",
+        "空战英豪心态"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战斗机 + 截击机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_dogfighting_mastery",
+      "folder": "air",
+      "tracks": [
+        "fighter_aircraft"
+      ],
+      "track_name": "战斗机",
+      "name": "凌空骑士",
+      "desc": "在现代战争中，战斗机飞行员几乎是独自作战。我们必须确保每一位飞行员都具备卓越的个人能力。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "老带新制度",
+        "快速拦截定矢",
+        "狗斗态势感知",
+        "防空巡逻",
+        "近程高效出击"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战斗机 + 截击机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_fighter_central_field",
+      "folder": "air",
+      "tracks": [
+        "fighter_aircraft"
+      ],
+      "track_name": "战斗机",
+      "name": "海军航空作战",
+      "desc": "空中作战力量是这个时代的决定性武器，而航空母舰使其毁灭性打击能力遍及全球。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "空战巡逻",
+        "萨奇剪",
+        "海军王牌",
+        "战机护航目标定位",
+        "全天候运行"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战斗机 + 截击机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_night_bombing",
+      "folder": "air",
+      "tracks": [
+        "heavy_aircraft"
+      ],
+      "track_name": "重型飞机",
+      "name": "夜间战略轰炸",
+      "desc": "与杜黑所言相反，轰炸机并非总能突破；夜间飞行虽降低命中率，却能大幅提高飞机与机组的生存率。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "夜间飞行训练",
+        "隐匿行动",
+        "电子导航仪辅助训练",
+        "高爆/燃烧混合炸弹",
+        "夜间战斗机规避"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战略轰炸机 + 海上巡逻机（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_carpet_bombing",
+      "folder": "air",
+      "tracks": [
+        "heavy_aircraft"
+      ],
+      "track_name": "重型飞机",
+      "name": "地毯式轰炸",
+      "desc": "从3万英尺高空精确打击点目标通常只是浪费炸弹；排成横队并肩飞行，制造一条宽阔的毁灭带，反而更可能“砸中”点什么。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "资深轰炸机机组",
+        "运输网络破坏",
+        "空中探路者",
+        "次级目标规划",
+        "紧密防御编队"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战略轰炸机 + 海上巡逻机（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_deep_air_raids",
+      "folder": "air",
+      "tracks": [
+        "heavy_aircraft"
+      ],
+      "track_name": "重型飞机",
+      "name": "敌后空中突袭",
+      "desc": "有了合适的装备和训练，再深入敌后的目标也能被打击。敌人终将明白，没有任何地方能躲过我们的炸弹。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "航位推算投弹",
+        "延迟引信炸弹",
+        "机组人员轮换制",
+        "护航协作",
+        "油弹平衡"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战略轰炸机 + 海上巡逻机（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_flying_fortresses",
+      "folder": "air",
+      "tracks": [
+        "heavy_aircraft"
+      ],
+      "track_name": "重型飞机",
+      "name": "飞行堡垒",
+      "desc": "大群轰炸机以密集编队飞行，配备强大防御火力，迫使任何来袭战斗机必须同时面对数十门机炮的射击。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "防御方阵",
+        "集体火力",
+        "失效引擎顺桨",
+        "资深机组团队合作",
+        "量产可靠性改进"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战略轰炸机 + 海上巡逻机（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_coastal_air_patrol",
+      "folder": "air",
+      "tracks": [
+        "heavy_aircraft"
+      ],
+      "track_name": "重型飞机",
+      "name": "海岸空中巡逻",
+      "desc": "传统的海面岸防方式低效且耗费人力。利用好广袤的天空所蕴藏的机动性，我们就能时刻关注我方海岸并打击任何潜在的入侵者。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "海岸空中布雷",
+        "撤离战术",
+        "巡逻机次要袭击任务",
+        "积极心态",
+        "海军弹药瞄准经验"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战略轰炸机 + 海上巡逻机（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [],
+      "dlcs": [
+        "By Blood Alone"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_open_ocean_air_patrol",
+      "folder": "air",
+      "tracks": [
+        "heavy_aircraft"
+      ],
+      "track_name": "重型飞机",
+      "name": "远洋空中巡逻",
+      "desc": "现代飞行器的航程使我们能在敌军逼近海岸前就开始海上搜寻和打击任务。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "港口袭击",
+        "雷区进攻通道排雷",
+        "护航独立",
+        "夜间巡逻",
+        "百发百中精神"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战略轰炸机 + 海上巡逻机（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [],
+      "dlcs": [
+        "By Blood Alone"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_heavy_aircraft_focus",
+      "folder": "air",
+      "tracks": [
+        "heavy_aircraft"
+      ],
+      "track_name": "重型飞机",
+      "name": "多用途重型飞行器重心",
+      "desc": "大型机身的尺寸和承载能力赋予其一项无与伦比的功能——能够为各类军事情况携带各种任务专用装备。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "炸弹载荷模板",
+        "任务导向型载荷",
+        "机组知识传承",
+        "洲际覆盖",
+        "高效燃料管理"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战略轰炸机 + 海上巡逻机（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [],
+      "dlcs": [
+        "By Blood Alone"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_bomber_interception",
+      "folder": "air",
+      "tracks": [
+        "medium_aircraft"
+      ],
+      "track_name": "中型飞机",
+      "name": "重型截击机",
+      "desc": "尽管重型战斗机缺乏灵活性，在面对轻型飞机时可能处于劣势，但它们能携带强大的反轰炸机火力。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "夜间战斗机训练",
+        "轰炸机编队干扰",
+        "重型战斗机王牌",
+        "转向战斗规避",
+        "空中侦查中继"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战术轰炸机 + 重型战斗机 + 侦察机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_long_range_escort",
+      "folder": "air",
+      "tracks": [
+        "medium_aircraft"
+      ],
+      "track_name": "中型飞机",
+      "name": "长程护航",
+      "desc": "在没有护航的情况下对敌方本土进行日间轰炸将造成惨重损失。我们需要航程足以全程伴随轰炸机往返的战斗机。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "广泛使用可抛副油箱",
+        "全方位阵型防守",
+        "全面的飞行员训练",
+        "战斗机引诱",
+        "省油专家"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战术轰炸机 + 重型战斗机 + 侦察机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_operational_air_support",
+      "folder": "air",
+      "tracks": [
+        "medium_aircraft"
+      ],
+      "track_name": "中型飞机",
+      "name": "作战空中支援",
+      "desc": "一种通过战场生存能力较高的中型飞机持续攻击来主导作战区域的作战理论。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "空勤人员生存与规避训练",
+        "随喊随到式轰炸",
+        "敌方空域侵扰",
+        "重型战斗轰炸机",
+        "反制阻滞技术"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战术轰炸机 + 重型战斗机 + 侦察机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_tactical_battlefield_support",
+      "folder": "air",
+      "tracks": [
+        "medium_aircraft"
+      ],
+      "track_name": "中型飞机",
+      "name": "战术级战场支援",
+      "desc": "一队轻型轰炸机从天空倾泻毁灭，打击敌方坚固据点，为我军前进扫清道路。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "预备性空中轰炸",
+        "后勤轰炸",
+        "穿甲炸弹可用性",
+        "近程经济燃油使用",
+        "轰炸机王牌"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战术轰炸机 + 重型战斗机 + 侦察机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_theater_interdiction",
+      "folder": "air",
+      "tracks": [
+        "medium_aircraft"
+      ],
+      "track_name": "中型飞机",
+      "name": "战区封锁",
+      "desc": "摆脱了误伤友军的风险，我们的轰炸机群可以在敌后区域自由行动，制造混乱，间接支援前线作战。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "飞行路线优化",
+        "夜间轰炸",
+        "长驱直入突袭",
+        "海军船坞突袭",
+        "紧急撤离演练"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战术轰炸机 + 重型战斗机 + 侦察机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_aerial_reconnaissance",
+      "folder": "air",
+      "tracks": [
+        "medium_aircraft"
+      ],
+      "track_name": "中型飞机",
+      "name": "空中侦察",
+      "desc": "最早的军事航空形式是侦察。在任何时代，了解敌人在哪里、在做什么，往往比任何武器都更有力量。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "广域搜索模式",
+        "摄像分析部门",
+        "舰船廓形识别",
+        "空中情报整理",
+        "炸弹伤害评估"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "战术轰炸机 + 重型战斗机 + 侦察机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [
+        "La Resistance"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_flying_artillery",
+      "folder": "air",
+      "tracks": [
+        "strike_aircraft"
+      ],
+      "track_name": "攻击机",
+      "name": "空中火炮",
+      "desc": "一种放之四海而皆准的优先打击甄别方法，从一线到作战纵深，抓住一切可打击的目标。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "多轮每日出击",
+        "目标压制优先级",
+        "重点目标摧毁",
+        "严峻空域经验",
+        "进攻型阻截"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "近距支援机（CAS） + 海军轰炸机 + 神风特攻机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_dive_bombers",
+      "folder": "air",
+      "tracks": [
+        "strike_aircraft"
+      ],
+      "track_name": "攻击机",
+      "name": "精确打击",
+      "desc": "在地面激战期间对前线目标实施空袭会使飞机暴露于地面火力，并可能危及己方部队，但同时其在最前线的打击效果极为显著。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "前线航空管制",
+        "坚韧的前线支援精神",
+        "系统性空中恐袭",
+        "近距空中支援王牌",
+        "战斗机协作"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "近距支援机（CAS） + 海军轰炸机 + 神风特攻机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_flexible_fire_support",
+      "folder": "air",
+      "tracks": [
+        "strike_aircraft"
+      ],
+      "track_name": "攻击机",
+      "name": "地海协调",
+      "desc": "凭借速度和航程，我们的攻击机可灵活执行双重任务：既能在陆上支援陆军，也能在海上打击敌舰。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "全方位空中炮手训练",
+        "反舰攻击",
+        "流水化支援请求流程",
+        "面向任务的机体优先",
+        "空中规避技术"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "近距支援机（CAS） + 海军轰炸机 + 神风特攻机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_carrier_strikes",
+      "folder": "air",
+      "tracks": [
+        "strike_aircraft"
+      ],
+      "track_name": "攻击机",
+      "name": "海对陆空中支援",
+      "desc": "几乎全世界所有的工业和战争潜力都在海岸线空袭范围内，我们的航母能把空中力量送到敌人的家门口。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "大规模协调打击",
+        "雷击目标选择",
+        "两用弹药",
+        "训练有素的舰弹地勤",
+        "机库空间优化"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "近距支援机（CAS） + 海军轰炸机 + 神风特攻机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_naval_strike_tactics",
+      "folder": "air",
+      "tracks": [
+        "strike_aircraft"
+      ],
+      "track_name": "攻击机",
+      "name": "精准对海轰炸",
+      "desc": "舰载机必须突破敌方战斗机和防空火力的重重拦截才能投下弹药。我们的训练将着重强调在攻击中坚持到底的生存能力与顽强意志。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "规避阻滞技术",
+        "最后时刻投弹",
+        "舰艇打击王牌",
+        "安全起降措施",
+        "长程航线拒止"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "近距支援机（CAS） + 海军轰炸机 + 神风特攻机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "air_subdoctrine_naval_torpedo_tactics",
+      "folder": "air",
+      "tracks": [
+        "strike_aircraft"
+      ],
+      "track_name": "攻击机",
+      "name": "群雷战术",
+      "desc": "几枚鱼雷可以躲避，但几十枚同时袭来，仅凭数量就能击垮最坚固的目标。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "浅水鱼雷",
+        "浪顶攻击飞行",
+        "增派巡逻",
+        "全天候训练",
+        "熟练舰艇袭击"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "近距支援机（CAS） + 海军轰炸机 + 神风特攻机（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "armored_spearhead",
+      "folder": "land",
+      "tracks": [
+        "armor"
+      ],
+      "track_name": "装甲",
+      "name": "装甲先锋",
+      "desc": "坦克创造了运动战而非单纯消耗战的可能性。我们的作战学说应强调迅速利用突破口，包围并歼灭敌军。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "主要突击点",
+        "装甲突破扩张",
+        "地方预备队",
+        "强点绕行突击",
+        "侧翼防护"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "坦克类 + 全装甲类 + 装甲车营（倍率 10×）",
+      "mastery_mult": 10.0,
+      "xor": [],
+      "dlcs": [
+        "La Resistance"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "armored_infantry_support",
+      "folder": "land",
+      "tracks": [
+        "armor"
+      ],
+      "track_name": "装甲",
+      "name": "装甲步兵支援",
+      "desc": "凭借火力与防护优势，坦克能迅速摧毁阻碍步兵推进的机枪及其他武器。坦克与步兵的协同必须紧密无间。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "碾压式突击",
+        "装甲步兵队",
+        "例行维护章程",
+        "燃料配给",
+        "机动装甲据点"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "坦克类 + 全装甲类 + 装甲车营（倍率 10×）",
+      "mastery_mult": 10.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "streamlined_deployment",
+      "folder": "land",
+      "tracks": [
+        "armor"
+      ],
+      "track_name": "装甲",
+      "name": "精简部署",
+      "desc": "只有在将包括坦克在内的所有兵种集中起来，在决定性地点集中发挥其打击力量，方能实现战略层面的进攻成果。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "陆军机械化推进",
+        "机械化浪潮",
+        "坦克步兵乘员",
+        "精简式后勤",
+        "持续进攻"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "坦克类 + 全装甲类 + 装甲车营（倍率 10×）",
+      "mastery_mult": 10.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "mobile_defense",
+      "folder": "land",
+      "tracks": [
+        "armor"
+      ],
+      "track_name": "装甲",
+      "name": "机动防御",
+      "desc": "装甲部队在防御和进攻中都能发挥作用。凭借机动性，它们能迅速占据有利防御地形，或调动至阵地反击敌军突破。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "机械化搭乘载具",
+        "顶着火力前进",
+        "履带式战斗支援",
+        "协同反装甲",
+        "坦克对战"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "坦克类 + 全装甲类 + 装甲车营（倍率 10×）",
+      "mastery_mult": 10.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "armored_cavalry",
+      "folder": "land",
+      "tracks": [
+        "armor"
+      ],
+      "track_name": "装甲",
+      "name": "装甲骑兵",
+      "desc": "由快速轻型坦克与装甲车支援的机械化部队可侦察弱点，并攻击敌军最脆弱处。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "巡洋坦克",
+        "摩托化警戒部队",
+        "以速度替代装甲",
+        "作战侦察",
+        "装甲外挂储物"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "坦克类 + 全装甲类 + 装甲车营（倍率 10×）",
+      "mastery_mult": 10.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender",
+        "La Resistance"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "tank_destroyer_force",
+      "folder": "land",
+      "tracks": [
+        "armor"
+      ],
+      "track_name": "装甲",
+      "name": "自行反坦克炮部队",
+      "desc": "面对敌军重大装甲威胁时，我们不能指望第一道防线总能挡住敌人。部署反坦克部队进行纵深伏击防御至关重要。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "机动反坦克预备队",
+        "建制战斗工兵排",
+        "快速装甲反击",
+        "独立反击",
+        "无线电引导突破遏制"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "坦克类 + 全装甲类 + 装甲车营（倍率 10×）",
+      "mastery_mult": 10.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "fire_concentration",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "集中火力",
+      "desc": "通过集中管控火力支援力量，我军可将火力集中于关键节点，而非分散零星使用。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "预测射击",
+        "预设炮位",
+        "炮兵群区域警戒",
+        "集中式防空支援",
+        "侧射火力阵地"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "anti_tank_frontline",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "反坦克前线",
+      "desc": "在各战术层级采取统一的反坦克防御策略，掩护友军突破侧翼，并将敌军装甲攻势诱入预设歼击区。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "反坦克炮阵线",
+        "工事轮换",
+        "弱点研究",
+        "进攻部署",
+        "直射破障突击"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "flying_batteries",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "机动炮组",
+      "desc": "全军范围内推行的一项旨在提升支援部队的机动性的举措，使其能跟上快速机械化推进的步伐，并迅速投入支援行动。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "部署演练",
+        "反炮兵作战任务",
+        "装甲前沿观察车",
+        "快速展开炮架",
+        "大范围分散炮兵群"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "air_cavalry",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "空中骑兵",
+      "desc": "直升机为陆地战争引入了全新的第三维度——垂直空间。我们可以调整军队配置，利用这一新方式实现最大机动性和突袭的效果。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "直升机载观察员",
+        "保障与支援",
+        "救援联络",
+        "运输-突击协同",
+        "干涉部队"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "需完成特殊项目：直升机",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [
+        "Gotterdammerung"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "mobile_recon_and_assault",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "机动侦察与突击",
+      "desc": "凭借高度机械化的多兵种协同作战方式，我们可动用侦察部队定位敌军，再以机动重型武器迅速将其摧毁。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "建制摩托化补给",
+        "远距离侦察",
+        "机动作战部署",
+        "行进间射击",
+        "专注纵深侦察"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [
+        "La Resistance"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "self_propelled_support",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "自行式支援",
+      "desc": "为尽可能多的陆军重支援武器确保履带式机动性与防护力：这是未来的方向。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "机动火力指挥中心",
+        "同时弹着射击任务",
+        "全地形机动能力",
+        "多用途支援车辆",
+        "打完就跑"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "siege_artillery",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "攻坚火力",
+      "desc": "任何固定防御工事都无法长久抵御战列舰口径炮弹的钢铁暴雨。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "堡垒克星",
+        "改进运输准备",
+        "预计算火力数据",
+        "先进火控",
+        "机动炮兵指挥"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "需完成特殊项目：超重型榴弹炮",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [
+        "Gotterdammerung"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "field_engineering",
+      "folder": "land",
+      "tracks": [
+        "combat_support"
+      ],
+      "track_name": "炮兵与战斗支援",
+      "name": "野战工程",
+      "desc": "军事工程师肩负着高效完成桥梁架设与雷区布设和精准摧毁敌方同类军事设施的战场使命。依托尖端装备、严苛训练以及“平时多流汗，战时少流血”的信念，我们必将成为现代战场的主宰者。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "快速火力清障",
+        "工兵野外战术",
+        "工兵构筑发射阵地",
+        "烟幕发射器训练",
+        "喷火与爆破攻坚"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "线炮营 + 炮兵类 + 支援连（倍率 8×）",
+      "mastery_mult": 8.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "mobile_infantry",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "机动步兵",
+      "desc": "注重提升步兵机动性以维持推进节奏，避免陷入代价高昂的阵地战。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "现代化骑兵",
+        "敌后作战",
+        "先发制人",
+        "委派授权",
+        "机动作战"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "defensive_postures",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "防御态势",
+      "desc": "训练与理论侧重防御战术，旨在顽强坚守阵地，给进攻方造成伤亡并拖延其行动。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "临时战斗阵地",
+        "前哨线",
+        "支撑点网络",
+        "交叉火力网",
+        "步兵工兵训练"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "large_unit_tactics",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "大规模部队战术",
+      "desc": "如果我们能在狭窄战线上掌握集中作战要领，便可在主要突击点形成局部优势，压制敌军并实现突破。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "夜间战壕构筑",
+        "灵活的师级编制",
+        "单位情报共享",
+        "人海压制",
+        "摩托化计划"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "assault_infantry",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "突击步兵",
+      "desc": "以各大兵种合成作战方式编组军队，将火力支援力量有机整合至最小战术单位。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "低梯队火力支援",
+        "自主营级火力支援",
+        "步兵前沿观察员训练",
+        "侦察回撤",
+        "突击分队"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "mounted_infantry",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "骑乘步兵",
+      "desc": "为适应20世纪作战需求，我军骑兵需具备乘骑越野机动能力，并能在下马作战时得到快速、现代化的重型武器支援。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "龙骑兵传统",
+        "团级侦察小组",
+        "反机械化骑兵",
+        "战争之兽",
+        "牵引式战斗支援"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": true,
+      "mastery_summary": "骑兵类 + 所有步兵类（步/摩/机/特）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "commandos",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "卓越单兵",
+      "desc": "人人皆帝王：我们的士兵必须能够独立承担艰巨任务，始终尽职尽责。如何训练他们，对我们在前线取胜至关重要。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "孤立的战斗单位",
+        "分散单位协同",
+        "严格训练",
+        "战场情报搜集",
+        "联合突击"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "irregulars",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "非正规军",
+      "desc": "一种非对称步兵作战方式，避免与优势敌军正面交锋，采用伏击、迷惑和骚扰等游击战术逐步削弱敌军斗志。",
+      "xp_cost": 50,
+      "rewards_count": 5,
+      "reward_names": [
+        "抽签服役",
+        "游击团",
+        "临时军官小组",
+        "全民动员",
+        "标准化工作"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "peoples_war",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "人民民兵",
+      "desc": "由国家动员并引导的人民抵抗意志，将确保我们最终战胜帝国主义和反革命势力。",
+      "xp_cost": 50,
+      "rewards_count": 4,
+      "reward_names": [
+        "革命根据地",
+        "消灭重于收复",
+        "速决的进攻战",
+        "成事在人"
+      ],
+      "total_mastery": 200,
+      "tier_desc": "4 级 × 50（共 200）",
+      "available_text": "需共产主义政体（印尼另可通过国策「地下革命」解锁）",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "great_war_infantry",
+      "folder": "land",
+      "tracks": [
+        "infantry"
+      ],
+      "track_name": "步兵",
+      "name": "大战步兵",
+      "desc": "一种系统化的步兵作战方式，特点是发起目标有限的攻击，随后迅速修筑工事，坚决维持已占领的阵地。",
+      "xp_cost": 50,
+      "rewards_count": 5,
+      "reward_names": [
+        "之字形战壕",
+        "交通壕作业",
+        "徐进弹幕射击",
+        "顶部掩护工事",
+        "棱堡网络"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "所有步兵类（步/摩/机/特） + 骑兵类（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "mission_type_tactics",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "任务型战术",
+      "desc": "我们的指挥官不应成为命令执行机器。他们必须明智解读命令，为达成任务可偏离严格遵循的准则。胜利比盲从更重要。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "低层级授权",
+        "灵活指挥",
+        "诸兵种合成战斗群",
+        "进攻部署态势",
+        "控制区责任"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "last_stand",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "殊死防御",
+      "desc": "当我们退无可退，且民族存亡危在旦夕时，唯一的选择就是动员全民进行激烈而热忱的抵抗，将每片田野、街道与城镇化为战场。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "破坏小组",
+        "围困区巩固",
+        "堑壕固守",
+        "补给点物资调取",
+        "最终攻势"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "需处于防御战争中，或（投降进度 > 10% 且战支 > 50%）",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "infiltration_tactics",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "渗透战术",
+      "desc": "我们不应强攻敌军防线最坚固处，而应像水流一样绕过他们，保持进攻势头，以包围威胁迫使敌军撤退。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "渗透突击",
+        "夜间突袭",
+        "自给自足的渗透部队",
+        "地形与态势评估",
+        "深度渗透作战"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "grand_assault",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "大规模强袭",
+      "desc": "借鉴第一次世界大战中来之不易的教训，我们将采用审慎且有条不紊的方法进行战前规划。这之后，当所有优势都已充分利用时，便以排山倒海之势攻向敌军。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "中央计划",
+        "牵制性进攻",
+        "联合兵种一体化",
+        "前线指挥所",
+        "C3I系统理论"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "deep_battle",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "纵深战斗",
+      "desc": "现代武器的射程与打击力让我们能同时动用一切可用武器，对整个纵深的敌方防御系统发起攻击并予以突破。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "边界监视",
+        "战术储备",
+        "战略欺骗",
+        "突破优先",
+        "战役级进攻势头"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [
+        "La Resistance"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "guerilla_war",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "游击战",
+      "desc": "通过持续对敌方交通线发动低强度攻击来消耗优势敌军，削弱其战斗决心。避免大规模会战以保存我方有限兵力。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "敌人给我们造",
+        "唤起支持",
+        "焦土战术",
+        "城市作战战术",
+        "保卫政治成果"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "rapid_domination",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "快速主导",
+      "desc": "实现全方位压制将使敌人在物理与心理上丧失继续抵抗的能力。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "侦察前出",
+        "先进火力阵地",
+        "动态火力管制",
+        "团级战斗队",
+        "震慑战术"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "expeditionary_warfare",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "远征作战",
+      "desc": "如果无法投入实战，一切的战斗力都毫无意义。我们将着力构建具备战略投送能力的组织体系，以服务于我们的战略目标。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "滩头阵地警戒",
+        "登陆作战",
+        "岸炮火力控制小组",
+        "补给优先",
+        "有序撤退规程"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "dispersed_operations",
+      "folder": "land",
+      "tracks": [
+        "operations"
+      ],
+      "track_name": "作战",
+      "name": "分散作战",
+      "desc": "在敌军掌握绝对制空权的情况下，我军必须避免成为其轻易攻击的目标。通过疏散战斗队形、强化后勤保障以及构建密集防空火力网，即使无法夺取制空权，我们依然能够保持持续作战能力。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "伪装纪律",
+        "加固后勤体系",
+        "就地伴随防空",
+        "疏开战斗队形",
+        "分队独立作战"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "全陆军部队（倍率 0.7×）",
+      "mastery_mult": 0.7,
+      "xor": [],
+      "dlcs": [
+        "Thunder at Our Gates"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "line_of_battle",
+      "folder": "naval",
+      "tracks": [
+        "capital_ships"
+      ],
+      "track_name": "主力舰",
+      "name": "战列线",
+      "desc": "我们庞大的舰队排成纵队，舷炮轰鸣，将证明巨炮依旧主宰海洋。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "旗舰协同",
+        "军械处理训练",
+        "蓝水后勤",
+        "增强抗倾覆技术",
+        "更新信号协议"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "主力舰（BB/BC/CA）（倍率 2×）",
+      "mastery_mult": 2.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "battlecruiser_supremacy",
+      "folder": "naval",
+      "tracks": [
+        "capital_ships"
+      ],
+      "track_name": "主力舰",
+      "name": "快速战列舰",
+      "desc": "在一个人人都有巨炮的世界里，快速的主力舰让我们能挑想打的仗，也能从不想打的仗中脱身。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "战列舰",
+        "速射训练",
+        "公海巡逻模式",
+        "快速规划",
+        "快速分队原则"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "主力舰（BB/BC/CA）（倍率 2×）",
+      "mastery_mult": 2.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "armored_raiders",
+      "folder": "naval",
+      "tracks": [
+        "capital_ships"
+      ],
+      "track_name": "主力舰",
+      "name": "装甲袭击舰",
+      "desc": "护航编队主要专注于反潜防御。想象一下，当一艘全副武装的主力舰突然出现在他们中间，就像狼入羊群时，他们会有多么震惊。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "资深专家观测",
+        "高效巡航速度",
+        "现代化搜索协议",
+        "袭扰战术",
+        "灾难管理"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "主力舰（BB/BC/CA）（倍率 2×）",
+      "mastery_mult": 2.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "coastal_defence_fleet",
+      "folder": "naval",
+      "tracks": [
+        "capital_ships"
+      ],
+      "track_name": "主力舰",
+      "name": "岸防舰艇",
+      "desc": "小型战舰若以火力优先、牺牲航程，并在友岸附近活动，可对敌方舰队构成显著威慑。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "推进现代化",
+        "次要舰炮现代化",
+        "海上贸易警戒",
+        "弹雨",
+        "经过验证的设计原则"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "主力舰（BB/BC/CA）（倍率 2×）",
+      "mastery_mult": 2.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "naval_gunfire_support",
+      "folder": "naval",
+      "tracks": [
+        "capital_ships"
+      ],
+      "track_name": "主力舰",
+      "name": "海军炮火支援",
+      "desc": "一旦敌方作战舰队被摧毁，我们的重型舰炮就能腾出手来，将怒火倾泻到陆地目标上，支援岸上的部队。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "登陆通道清理",
+        "近岸防空屏障",
+        "联合行动",
+        "浮动基地",
+        "近海作战"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "主力舰（BB/BC/CA）（倍率 2×）",
+      "mastery_mult": 2.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "battleship_antiair_screen",
+      "folder": "naval",
+      "tracks": [
+        "capital_ships"
+      ],
+      "track_name": "主力舰",
+      "name": "防空战列舰",
+      "desc": "战列舰具备无与伦比的甲板武器搭载空间。优先为其配备打击敌机的装备，对于确保我方特混舰队牢牢掌控制空权至关重要。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "远海防空",
+        "高效导航",
+        "空袭探测优先",
+        "禁飞空域",
+        "主力舰防空掩护"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "主力舰（BB/BC/CA）（倍率 2×）",
+      "mastery_mult": 2.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "carrier_battlegroups",
+      "folder": "naval",
+      "tracks": [
+        "carriers"
+      ],
+      "track_name": "航空母舰",
+      "name": "航母战斗群",
+      "desc": "航母正迅速取代战列舰，成为我们这个时代的主要海军武器。我们的舰队应以航母为核心。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "前阵位舰队补给",
+        "空袭目标定位",
+        "人员管理",
+        "严谨档案管理",
+        "密集防空火力"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "航空母舰（倍率 5×）",
+      "mastery_mult": 5.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "floating_airfields",
+      "folder": "naval",
+      "tracks": [
+        "carriers"
+      ],
+      "track_name": "航空母舰",
+      "name": "海上机场",
+      "desc": "航母甲板是地球上最昂贵的“地产”，必须不遗余力地从中榨取出最大限度的空中战力。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "空中交通协同",
+        "参谋作战管理",
+        "航空编队进攻计划",
+        "夜间行动训练",
+        "恶劣天气作业规范"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "航空母舰（倍率 5×）",
+      "mastery_mult": 5.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "escort_carrier_support",
+      "folder": "naval",
+      "tracks": [
+        "carriers"
+      ],
+      "track_name": "航空母舰",
+      "name": "护航航母支援",
+      "desc": "小型、经济的护航航母为我们的船队提供全程防御性空中掩护，直达目的地。任何敌方潜艇都无法肆意攻击。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "运输队机动回避",
+        "反潜护航",
+        "民用船体",
+        "支援机动护航",
+        "运输航母支援群"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "需完成特殊项目：护航航母",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "航空母舰（倍率 5×）",
+      "mastery_mult": 5.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "broad_naval_support",
+      "folder": "naval",
+      "tracks": [
+        "carriers"
+      ],
+      "track_name": "航空母舰",
+      "name": "综合作战支援",
+      "desc": "具备侦察、制空和打击能力于一身，航母是特混舰队指挥官手中不可或缺的“多面手”利器。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "航母机动",
+        "特遣舰队集中",
+        "有序支援规程",
+        "自持性护航航母",
+        "轮换支援"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "需完成特殊项目：护航航母 或 海军支援舰",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "航空母舰（倍率 5×）",
+      "mastery_mult": 5.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "massed_carrier_fleet",
+      "folder": "naval",
+      "tracks": [
+        "carriers"
+      ],
+      "track_name": "航空母舰",
+      "name": "航母舰队集群",
+      "desc": "正如在陆地上一样，海战的成功也取决于在唯一决定性的地点集中尽可能多的打击力量；分散意味着失败。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "远洋力量投送",
+        "航母独立性",
+        "机组轮班制",
+        "高效再装填",
+        "不间断制空权"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "航空母舰（倍率 5×）",
+      "mastery_mult": 5.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "light_task_forces",
+      "folder": "naval",
+      "tracks": [
+        "carriers"
+      ],
+      "track_name": "航空母舰",
+      "name": "轻型特遣舰队",
+      "desc": "航母虽然强大，但在直接交战中十分脆弱。要让它们投送弹药并助力取胜，首先必须确保其生存能力。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "直接火力规避",
+        "近岸作战舰队",
+        "屏卫袭击舰",
+        "有效水面屏卫",
+        "地方制海权"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": true,
+      "mastery_summary": "航空母舰 + 驱逐舰（倍率 2×）",
+      "mastery_mult": 2.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "convoy_escort",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "运输船队护航",
+      "desc": "轻型舰船的首要职责，确保我们所有战争努力所依赖的海上贸易安全，其他一切均为次要。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "先制性潜艇侦测",
+        "坚韧护航防御",
+        "航道清扫制图",
+        "缓进攻击模式",
+        "双用途火炮经验"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "support_integrated_operations",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "联合作战",
+      "desc": "尽管护航舰队的火力不及主力舰，但它们以速度为装甲，即使在激烈的海战中也能发挥重要作用。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "第一防线",
+        "第一攻击线",
+        "蓝水训练",
+        "紧密舰队协同性",
+        "预警巡逻"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "hunter_killers",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "猎杀狼群",
+      "desc": "当敌方潜艇威胁要扼杀我们的战时经济时，组织严密、积极主动的护航驱逐舰就能让猎手变成猎物。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "搜索并歼灭",
+        "舰队中央指挥",
+        "委派小组作战",
+        "快节奏作战",
+        "海空联合巡逻"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "torpedo_primacy",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "鱼雷至上",
+      "desc": "强调以大胆、积极的驱逐舰鱼雷攻击削弱敌方主力舰队，而非仅进行防御性护航。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "现代舷侧鱼雷发射管",
+        "果敢突袭",
+        "鱼雷指挥舰",
+        "潜望镜识别",
+        "特遣舰队整合"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "anti_aircraft_cruisers",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "防空巡洋舰",
+      "desc": "轻巡洋舰缺乏在战列线上持久作战的能力，但可以塞满高仰角武器，为舰队提供强大的防空保护。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "快速目标追踪",
+        "精准测距",
+        "规避机动技巧",
+        "对空屏卫",
+        "持续屏卫作战"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "screen_support_focus",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "重视屏卫支援",
+      "desc": "改进支援舰的训练和组织将间接但显著地增强我们的主力舰队。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "密接支援整合",
+        "自持性特混舰队",
+        "海军前沿补给",
+        "掩护性作战扩张",
+        "巡逻模式改进"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "需完成特殊项目：海军支援舰",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "jeune_ecole",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "新战术学派",
+      "desc": "一种强调大量小型舰艇、鱼雷袭击和间接商战的海军教义，用以对抗传统大舰巨炮海上对决的观念。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "破交作战优先",
+        "大型鱼雷艇",
+        "全面经济战",
+        "海上破坏行动",
+        "自主巡洋作战"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "patrol_boats",
+      "folder": "naval",
+      "tracks": [
+        "screens"
+      ],
+      "track_name": "屏卫舰",
+      "name": "巡逻舰艇",
+      "desc": "装备鱼雷的廉价快速攻击艇是对抗重型舰船传统舰队的有力武器，尤其是在近海水域，它们可以伏击突袭。",
+      "xp_cost": 50,
+      "rewards_count": 5,
+      "reward_names": [
+        "火力打击与脱离",
+        "小型船只骚扰",
+        "潜伏以待",
+        "快速出动周转",
+        "领海防御"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "屏卫舰（CL/DD）（倍率 1×）",
+      "mastery_mult": 1.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "wolfpacks",
+      "folder": "naval",
+      "tracks": [
+        "submarines"
+      ],
+      "track_name": "潜艇",
+      "name": "狼群战术",
+      "desc": "分散猎杀——合力打击。我们的潜艇可以分散部署，覆盖广阔海域，一旦发现合适目标，便相互发信号集中攻击。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "快速接近",
+        "群体搜索模式",
+        "巧变思维",
+        "恶劣天气规范",
+        "集中呼号识别"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "潜艇（倍率 3×）",
+      "mastery_mult": 3.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "submarine_fleet_operations",
+      "folder": "naval",
+      "tracks": [
+        "submarines"
+      ],
+      "track_name": "潜艇",
+      "name": "对舰群作战",
+      "desc": "将大量潜艇整合进主力舰队，在总交战中执行侦察并伏击敌舰。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "远程巡逻计划",
+        "持续作战",
+        "伏击战术",
+        "多样化行动",
+        "预测性搜索模式"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "潜艇（倍率 3×）",
+      "mastery_mult": 3.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "capital_hunters",
+      "folder": "naval",
+      "tracks": [
+        "submarines"
+      ],
+      "track_name": "潜艇",
+      "name": "主力舰猎手",
+      "desc": "潜艇在现代战争中的正确作用，是避免被次要目标分散注意力，全力击沉敌方主力舰。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "射击规程演练",
+        "战列线优先",
+        "快速装填训练",
+        "战列舰追击",
+        "弹尽撤离"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "潜艇（倍率 3×）",
+      "mastery_mult": 3.0,
+      "xor": [],
+      "dlcs": [],
+      "xor_names": []
+    },
+    {
+      "id": "submarine_coastal_defense",
+      "folder": "naval",
+      "tracks": [
+        "submarines"
+      ],
+      "track_name": "潜艇",
+      "name": "海防潜艇",
+      "desc": "在近岸活动的小型潜艇可能成为潜在入侵者的持续麻烦。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "小型化艇控系统",
+        "巡逻警戒",
+        "抵近引爆",
+        "本地情报获取",
+        "规避护航舰艇"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "需完成特殊项目：袖珍潜艇",
+      "has_special_avail": true,
+      "has_mastery_override": false,
+      "mastery_summary": "潜艇（倍率 3×）",
+      "mastery_mult": 3.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "coastal_minelaying",
+      "folder": "naval",
+      "tracks": [
+        "submarines"
+      ],
+      "track_name": "潜艇",
+      "name": "海岸布雷",
+      "desc": "凭借其隐蔽性和敏捷性，潜艇是布设水雷、限制敌方行动自由的理想平台。",
+      "xp_cost": 100,
+      "rewards_count": 5,
+      "reward_names": [
+        "秘密布设",
+        "有效布雷",
+        "雷区巡逻",
+        "防空炮组操练",
+        "水道清理流程"
+      ],
+      "total_mastery": 500,
+      "tier_desc": "5 级 × 100（共 500）",
+      "available_text": "无特殊前置（默认可选）",
+      "has_special_avail": false,
+      "has_mastery_override": false,
+      "mastery_summary": "潜艇（倍率 3×）",
+      "mastery_mult": 3.0,
+      "xor": [],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": []
+    },
+    {
+      "id": "mountaineers_1",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "寒冷天气专家",
+      "desc": "寒冷天气专家对我们的战场战术至关重要。通过在军事章程中正式承认这些专家，我们就可以划出资源和训练来进一步提升他们。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "寒冷天气训练",
+        "共享教官",
+        "守住防线",
+        "协同作战训练",
+        "武装力量骨干"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：山地步兵",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "山地步兵（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "mountaineers_2"
+      ],
+      "dlcs": [
+        "Arms Against Tyranny"
+      ],
+      "xor_names": [
+        "重视山地步兵"
+      ]
+    },
+    {
+      "id": "mountaineers_2",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "重视山地步兵",
+      "desc": "恶劣的环境和激烈的冲突吸引着最坚韧的士兵加入我们的精锐部队。将他们的首要地位奉为我们的学说哲学，确保我们将继续从招聘最优秀的人才中受益。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "崎岖地形专家",
+        "战场情报",
+        "山地火炮",
+        "适应艰难处境",
+        "山地作战经验"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：山地步兵",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "山地步兵（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "mountaineers_1"
+      ],
+      "dlcs": [
+        "Arms Against Tyranny"
+      ],
+      "xor_names": [
+        "寒冷天气专家"
+      ]
+    },
+    {
+      "id": "marines_1",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "海军突击队",
+      "desc": "海军陆战队在敌后的长期作战中证明了其价值。如今应更进一步，将其实践巩固于学说之中，并按有效游击行动来组织部队。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "组织海军陆战队突击队",
+        "严苛训练方案",
+        "爆破专家",
+        "陆战队扩编",
+        "机械化海军陆战队"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：海军陆战队",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "海军陆战队与两栖部队（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "marines_2"
+      ],
+      "dlcs": [
+        "Arms Against Tyranny"
+      ],
+      "xor_names": [
+        "远征单位"
+      ]
+    },
+    {
+      "id": "marines_2",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "远征单位",
+      "desc": "协同袭击从跨部门的规划和后勤中得益。随着学说发展，我们定能从支持特遣部队中获益。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "滩头部队",
+        "强化火力协同",
+        "滩头阵地守备",
+        "喷灯与瓶塞钻",
+        "远征特遣部队"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：海军陆战队",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "海军陆战队与两栖部队（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "marines_1"
+      ],
+      "dlcs": [
+        "Arms Against Tyranny"
+      ],
+      "xor_names": [
+        "海军突击队"
+      ]
+    },
+    {
+      "id": "paratroopers_1",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "破坏分队作战",
+      "desc": "我们的行动性质要求我们的空降部队精通高度分散的空投，以期在敌人意识到我们的存在之前进行重大破坏。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "敌后破袭",
+        "野外生存特训",
+        "兵种战术互通",
+        "增强导航训练",
+        "精益求精"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：伞兵",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "伞兵（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "paratroopers_2"
+      ],
+      "dlcs": [
+        "Arms Against Tyranny"
+      ],
+      "xor_names": [
+        "密集空投"
+      ]
+    },
+    {
+      "id": "paratroopers_2",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "密集空投",
+      "desc": "直接强行介入战术虽然危险，但在此方面训练我们的精英部队可以结合常规突击带来显著的战斗优势。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "战斗穿插",
+        "速成空训体系",
+        "空降医疗分队",
+        "战略空运部队",
+        "武装力量骨干"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：伞兵",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "伞兵（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "paratroopers_1"
+      ],
+      "dlcs": [
+        "Arms Against Tyranny"
+      ],
+      "xor_names": [
+        "破坏分队作战"
+      ]
+    },
+    {
+      "id": "rangers_1",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "猎兵传统",
+      "desc": "轻步兵专精森林作战，善于依托地形资源生存，擅设陷阱伏击，射击精准无比。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "森林游击战士",
+        "轻步兵专业化",
+        "火力支援整合",
+        "游骑兵城市战专长",
+        "精锐游骑兵"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：游骑兵",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "游骑兵（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "rangers_2"
+      ],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": [
+        "游骑兵丛林训练"
+      ]
+    },
+    {
+      "id": "rangers_2",
+      "folder": "special_forces",
+      "tracks": [
+        "special_forces_first",
+        "special_forces_second"
+      ],
+      "track_name": "特种部队（第 1 轨道） / 特种部队（第 2 轨道）",
+      "name": "游骑兵丛林训练",
+      "desc": "游骑兵不仅能在热带密林中顽强生存，更能在严酷环境中激烈作战，是深入敌后、常规部队难以企及之地的利刃。",
+      "xp_cost": 60,
+      "rewards_count": 5,
+      "reward_names": [
+        "侦察游骑兵地形掌握",
+        "升级游击队",
+        "丛林游击战士",
+        "游骑兵训练旅",
+        "建立游骑兵学校"
+      ],
+      "total_mastery": 300,
+      "tier_desc": "5 级 × 60（共 300）",
+      "available_text": "需已研发科技：游骑兵",
+      "has_special_avail": true,
+      "has_mastery_override": true,
+      "mastery_summary": "游骑兵（倍率 6×）",
+      "mastery_mult": 6.0,
+      "xor": [
+        "rangers_1"
+      ],
+      "dlcs": [
+        "No Compromise, No Surrender"
+      ],
+      "xor_names": [
+        "猎兵传统"
+      ]
+    }
+  ]
+}

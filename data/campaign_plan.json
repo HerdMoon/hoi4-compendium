@@ -1,0 +1,484 @@
+﻿{
+    "playable_order":  [
+                           {
+                               "id":  "PER_POL",
+                               "diff":  1,
+                               "dlc":  "",
+                               "route":  "和平保障波兰线（建议非史实）",
+                               "tag":  "PER",
+                               "achs":  [
+                                            "from_tehran_with_love"
+                                        ],
+                               "country":  "伊朗"
+                           },
+                           {
+                               "id":  "CHL_HIS",
+                               "diff":  1,
+                               "dlc":  "",
+                               "route":  "法西斯西班牙语大联盟线",
+                               "tag":  "CHL",
+                               "achs":  [
+                                            "hispanics_of_the_world_unite"
+                                        ],
+                               "country":  "智利"
+                           },
+                           {
+                               "id":  "JAP_BUD",
+                               "diff":  2,
+                               "dlc":  "",
+                               "route":  "净土佛教国线",
+                               "tag":  "JAP",
+                               "achs":  [
+                                            "paradisus_paradoxum"
+                                        ],
+                               "country":  "日本"
+                           },
+                           {
+                               "id":  "CZE_FAS",
+                               "diff":  1,
+                               "dlc":  "",
+                               "route":  "法西斯“重返民主”速通线",
+                               "tag":  "CZE",
+                               "achs":  [
+                                            "aint_like_that_now"
+                                        ],
+                               "country":  "捷克斯洛伐克"
+                           },
+                           {
+                               "id":  "ENG_HIS",
+                               "diff":  2,
+                               "dlc":  "",
+                               "route":  "历史民主·市场花园+导弹+通用大丰收",
+                               "tag":  "ENG",
+                               "achs":  [
+                                            "backfire",
+                                            "a_bridge_too_far",
+                                            "im_playing_both_sides_so_i_always_come_out_on_top",
+                                            "doctrine_of_choice",
+                                            "manifesting_a_better_tomorrow",
+                                            "from_rags_to_admiral_stripes",
+                                            "hunt_for_the_desert_fox"
+                                        ],
+                               "country":  "英国"
+                           },
+                           {
+                               "id":  "BEL_DEM",
+                               "diff":  1,
+                               "dlc":  "",
+                               "route":  "民主斯巴克·特殊项目种田线",
+                               "tag":  "BEL",
+                               "achs":  [
+                                            "spaak_of_genius"
+                                        ],
+                               "country":  "比利时"
+                           },
+                           {
+                               "id":  "RAJ_MUG",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "莫卧儿帝国·大象进罗马+8特工",
+                               "tag":  "RAJ",
+                               "achs":  [
+                                            "media_mughal",
+                                            "i_shall_either_find_a_way_or_make_one"
+                                        ],
+                               "country":  "英属印度"
+                           },
+                           {
+                               "id":  "AST_ANZ",
+                               "diff":  2,
+                               "dlc":  "",
+                               "route":  "民主同盟·澳新军团死守希腊线",
+                               "tag":  "AST",
+                               "achs":  [
+                                            "anzac"
+                                        ],
+                               "country":  "澳大利亚"
+                           },
+                           {
+                               "id":  "PHI_SPA",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "西班牙复辟·全核心伊比利亚线",
+                               "tag":  "PHI",
+                               "achs":  [
+                                            "the_juannines"
+                                        ],
+                               "country":  "菲律宾"
+                           },
+                           {
+                               "id":  "CHI_FAS",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "法西斯抗日·护沿海+300钢钨铬三合一",
+                               "tag":  "CHI",
+                               "achs":  [
+                                            "its_all_coming_together",
+                                            "the_coast_is_clear",
+                                            "a_fullmetal_brotherhood"
+                                        ],
+                               "country":  "国民政府"
+                           },
+                           {
+                               "id":  "SIA_ALL",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "阿南塔15岁前大泰+四连斩+10王牌三合一",
+                               "tag":  "SIA",
+                               "achs":  [
+                                            "hail_to_the_king",
+                                            "grand_siam",
+                                            "thaifighters"
+                                        ],
+                               "country":  "暹罗"
+                           },
+                           {
+                               "id":  "PRC_INF",
+                               "diff":  2,
+                               "dlc":  "",
+                               "route":  "延安潜伏渗透快档",
+                               "tag":  "PRC",
+                               "achs":  [
+                                            "master_infiltrator"
+                                        ],
+                               "country":  "中共"
+                           },
+                           {
+                               "id":  "SOV_TSR",
+                               "diff":  2,
+                               "dlc":  "",
+                               "route":  "沙皇罗曼诺夫·热核弹线",
+                               "tag":  "SOV",
+                               "achs":  [
+                                            "tsar_bomba"
+                                        ],
+                               "country":  "苏联"
+                           },
+                           {
+                               "id":  "PHI_MIL",
+                               "diff":  2,
+                               "dlc":  "",
+                               "route":  "民主军事紧急状态·核潜艇线",
+                               "tag":  "PHI",
+                               "achs":  [
+                                            "declare_military_emergency",
+                                            "cobalt_sea"
+                                        ],
+                               "country":  "菲律宾"
+                           },
+                           {
+                               "id":  "JAP_DEM",
+                               "diff":  2,
+                               "dlc":  "",
+                               "route":  "民主外汇·入盟破德线",
+                               "tag":  "JAP",
+                               "achs":  [
+                                            "an_equivalent_exchange"
+                                        ],
+                               "country":  "日本"
+                           },
+                           {
+                               "id":  "CHL_KIN",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "君主安托万国王·进军巴黎线",
+                               "tag":  "CHL",
+                               "achs":  [
+                                            "king_of_what"
+                                        ],
+                               "country":  "智利"
+                           },
+                           {
+                               "id":  "CZE_MON",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "君主波希米亚·四设施全建线",
+                               "tag":  "CZE",
+                               "achs":  [
+                                            "premyslids_dream",
+                                            "kutaci"
+                                        ],
+                               "country":  "捷克斯洛伐克"
+                           },
+                           {
+                               "id":  "COG_BEL",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "独立反推比利时本土线",
+                               "tag":  "COG",
+                               "achs":  [
+                                            "congolese_belgium"
+                                        ],
+                               "country":  "刚果"
+                           },
+                           {
+                               "id":  "HUN_LEN",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "共产列宁男孩·远征列宁格勒线",
+                               "tag":  "HUN",
+                               "achs":  [
+                                            "the_lenin_boys_are_back_in_town"
+                                        ],
+                               "country":  "匈牙利"
+                           },
+                           {
+                               "id":  "XIC_BEI",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "替父报仇→中华帝国→全控蒙古三合一",
+                               "tag":  "XIC",
+                               "achs":  [
+                                            "i_have_avenged_you_father",
+                                            "the_neverending_story",
+                                            "genghis_khant"
+                                        ],
+                               "country":  "张学良(西北军)"
+                           },
+                           {
+                               "id":  "JAP_ETE",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "永恒帝国全核心线",
+                               "tag":  "JAP",
+                               "achs":  [
+                                            "the_sun_will_never_set"
+                                        ],
+                               "country":  "日本"
+                           },
+                           {
+                               "id":  "GER_STE",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "施泰纳反攻·东线俘将线",
+                               "tag":  "GER",
+                               "achs":  [
+                                            "steiner",
+                                            "saving_private_bryansk",
+                                            "et_tu_paulus"
+                                        ],
+                               "country":  "德国"
+                           },
+                           {
+                               "id":  "RAJ_EIC",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "东印度公司·双运河+傀儡丘吉尔+七大洲三合一",
+                               "tag":  "RAJ",
+                               "achs":  [
+                                            "its_just_good_business",
+                                            "oh_how_the_turntables",
+                                            "im_just_passing_by"
+                                        ],
+                               "country":  "英属印度"
+                           },
+                           {
+                               "id":  "CZE_COM",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "共产奥匈大联盟·西伯利亚铁路线",
+                               "tag":  "CZE",
+                               "achs":  [
+                                            "czechoslovaustrohungarian_union",
+                                            "first_train_home"
+                                        ],
+                               "country":  "捷克斯洛伐克"
+                           },
+                           {
+                               "id":  "IRQ_ALL",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "基建500油·雪耻巴格达三合一",
+                               "tag":  "IRQ",
+                               "achs":  [
+                                            "cradle_of_civilization",
+                                            "oil_sheiks",
+                                            "avenging_the_sack_of_baghdad"
+                                        ],
+                               "country":  "伊拉克"
+                           },
+                           {
+                               "id":  "KHL_SIK",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "锡克独立·全控印度初始领土线",
+                               "tag":  "KHL",
+                               "achs":  [
+                                            "thats_sikh"
+                                        ],
+                               "country":  "卡利斯坦"
+                           },
+                           {
+                               "id":  "BEL_REX",
+                               "diff":  3,
+                               "dlc":  "",
+                               "route":  "法西斯雷克斯501军团线",
+                               "tag":  "BEL",
+                               "achs":  [
+                                            "the_501st_legion"
+                                        ],
+                               "country":  "比利时"
+                           },
+                           {
+                               "id":  "AST_EXP",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "独立扩张·25重坦+新西兰+扬马延+中国省四合一",
+                               "tag":  "AST",
+                               "achs":  [
+                                            "walzing_matilda",
+                                            "the_7th_state",
+                                            "right_side_up",
+                                            "a_succulent_chinese_meal"
+                                        ],
+                               "country":  "澳大利亚"
+                           },
+                           {
+                               "id":  "CHL_MAP",
+                               "diff":  5,
+                               "dlc":  "",
+                               "route":  "马普切原住民·彻底去殖民化美洲线",
+                               "tag":  "CHL",
+                               "achs":  [
+                                            "america_decolonized"
+                                        ],
+                               "country":  "智利"
+                           },
+                           {
+                               "id":  "NZL_OLD",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "跨洋远征·回归旧西兰线",
+                               "tag":  "NZL",
+                               "achs":  [
+                                            "old_zealand"
+                                        ],
+                               "country":  "新西兰"
+                           },
+                           {
+                               "id":  "INS_ALL",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "马菲印度+爪哇脚本+百商船+伊尔根驻瑞典+击沉暹罗五合一",
+                               "tag":  "INS",
+                               "achs":  [
+                                            "no_one_will_notice_the_difference",
+                                            "java_script",
+                                            "the_man_of_medan",
+                                            "maphilindia",
+                                            "thaitanic"
+                                        ],
+                               "country":  "印度尼西亚"
+                           },
+                           {
+                               "id":  "CZE_DEM",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "民主第二共和国·割地反杀德国线",
+                               "tag":  "CZE",
+                               "achs":  [
+                                            "i_didnt_hear_no_bell"
+                                        ],
+                               "country":  "捷克斯洛伐克"
+                           },
+                           {
+                               "id":  "CHL_COM",
+                               "diff":  5,
+                               "dlc":  "",
+                               "route":  "共产加州+环太平洋智利大帝国双合一",
+                               "tag":  "CHL",
+                               "achs":  [
+                                            "red_hot_chile_peppers",
+                                            "chilean_empire"
+                                        ],
+                               "country":  "智利"
+                           },
+                           {
+                               "id":  "AFG_ALL",
+                               "diff":  5,
+                               "dlc":  "",
+                               "route":  "喜马拉雅+圣地+击溃苏联三合一",
+                               "tag":  "AFG",
+                               "achs":  [
+                                            "this_achievement_is_dedicated_to_the_brave_soldiers_of",
+                                            "i_have_the_high_ground",
+                                            "savior_of_the_holy_lands"
+                                        ],
+                               "country":  "阿富汗"
+                           },
+                           {
+                               "id":  "LUX_MAR",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "共产查尔斯·马克思·布鲁塞尔与特里尔",
+                               "tag":  "LUX",
+                               "achs":  [
+                                            "the_true_successor"
+                                        ],
+                               "country":  "卢森堡"
+                           },
+                           {
+                               "id":  "PER_EMP",
+                               "diff":  4,
+                               "dlc":  "",
+                               "route":  "阿契美尼德+中东+希腊+帝国坟场四合一",
+                               "tag":  "PER",
+                               "achs":  [
+                                            "pesky_greeks",
+                                            "the_sands_of_time",
+                                            "the_legacy_of_cyrus_the_great",
+                                            "graveyard_of_empires"
+                                        ],
+                               "country":  "伊朗"
+                           },
+                           {
+                               "id":  "PRC_BRY",
+                               "diff":  5,
+                               "dlc":  "",
+                               "route":  "大逃杀90天双线破国日+全中国核心",
+                               "tag":  "PRC",
+                               "achs":  [
+                                            "battle_royale",
+                                            "the_winner_takes_it_all"
+                                        ],
+                               "country":  "中共"
+                           }
+                       ],
+    "ttbe_order":  [
+                       {
+                           "id":  "ROM_DEM",
+                           "diff":  2,
+                           "dlc":  "To The Bitter End",
+                           "route":  "民主马纽·4国低伤亡干预线",
+                           "tag":  "ROM",
+                           "achs":  [
+                                        "what_would_maniu_think"
+                                    ],
+                           "country":  "罗马尼亚"
+                       },
+                       {
+                           "id":  "ROM_COM",
+                           "diff":  4,
+                           "dlc":  "To The Bitter End",
+                           "route":  "共产人民革命(无监狱派)·傀儡苏联线",
+                           "tag":  "ROM",
+                           "achs":  [
+                                        "before_1947"
+                                    ],
+                           "country":  "罗马尼亚"
+                       },
+                       {
+                           "id":  "ROM_DAC",
+                           "diff":  4,
+                           "dlc":  "To The Bitter End",
+                           "route":  "达契亚王国+巴尔干统一+三都罗马尼亚三合一",
+                           "tag":  "ROM",
+                           "achs":  [
+                                        "dacii",
+                                        "rome_mania",
+                                        "balkan_domination"
+                                    ],
+                           "country":  "罗马尼亚"
+                       }
+                   ]
+}
