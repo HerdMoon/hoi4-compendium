@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>空战三阶段、空优任务效率与和平谈判点数机制 · 钢铁雄心 4 机制典 (v1.20.2.0)</title>
   <meta name="description" content="Hearts of Iron IV v1.20.2.0 (Operation Postern) 三军配置、陆海空战斗与补给公式、新版学说浏览器与全成就 40 档攻略">
-  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
-  <script defer src="assets/search-index.js?v=20261226a"></script>
-  <script defer src="assets/app.js?v=20261226a"></script>
-  <script defer src="assets/interactive.js?v=20261226a"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261226c">
+  <script defer src="assets/search-index.js?v=20261226c"></script>
+  <script defer src="assets/app.js?v=20261226c"></script>
+  <script defer src="assets/interactive.js?v=20261226c"></script>
 </head>
 <body data-page="ch04">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -75,7 +75,7 @@
 <h4>1. 地图界面上的“任务效率”（<code>0%–100%</code> 进度条，决定几成飞机真能出动）</h4>
 <p>它直接乘在出动架数和制空权点数上（<span class='math-inline'>制空权 = 架数 × 机型权重 × 任务效率</span>），受以下 6 项影响：</p>
 <ol><li><strong>航程覆盖率（最关键）</strong>：机场到目标空域各地块的覆盖比例，覆盖不到 100% 就会按比例硬扣效率（外挂副油箱 / 贴近前线修机场的核心意义）。</li><li><strong>机场超载</strong>：超过机场容量时按 <strong><code>CAPACITY_PENALTY = 2</code></strong> 惩罚——<strong>每超载 1%，扣 2% 任务效率</strong>（超载 50% 直接效率归零，一架都飞不起来）。</li><li><strong>燃油与补给</strong>：<ul><li>燃油耗尽时，任务效率直接乘以 <strong><code>0.25</code></strong>（<code>MISSION_EFFICIENCY_MULT_AT_LACK_OF_FUEL = 0.25</code>）。</li><li>机场所在地块缺补给会直接限制机场的油料和补给流入，进而拉低效率。</li></ul></li><li><strong>刚调换空域的适应惩罚</strong>：刚转场/换任务空域会瞬间 <strong>-90%</strong> 效率（<code>EFFICIENCY_REGION_CHANGE_PENALTY_FACTOR = 0.9</code>），然后按小时恢复：<ul><li>战斗机 / CAS：每天恢复 <strong>+88.8%</strong>（约 1 天多回满）</li><li>战术轰炸机 / 海轰：每天只回 <strong>+19.2%</strong>（约 5 天）</li><li>战略轰炸机：每天只回 <strong>+7.2%</strong>（要 12 天多）</li></ul></li><li><strong>天气惩罚</strong>（<code>00_static_modifiers.txt</code>）：<ul><li>小雨 / 小雪：<strong>-10%</strong></li><li>大雨 / 暴雪：<strong>-30%</strong></li><li>沙尘暴：<strong>-50%</strong></li></ul></li><li><strong>额外地勤（More Ground Crews）</strong>：花 <strong>20 指挥点</strong> 给空域开“更多地勤”，提供 <strong>+10%</strong> 任务效率（可抵消天气/航程扣减，总值仍封顶 100%）。</li></ol>
-<h4>2. 学说 / 顾问 / 空军精神给的“空优任务效率”（<code>air_superiority_efficiency</code>）</h4>
+<h4>2. 学说 / 顾问 / 空军精神给的“空优任务效率”</h4>
 <ul><li>这个词条<strong>不受 100% 上限浪费</strong>：执行空优任务时，它直接放大飞机的<strong>实战空攻、空防和机动</strong>： <code>实战属性 = 面板属性 × (1 + 空优任务效率加成)</code></li><li>所以哪怕你的航程、油料全满（界面显示 100%），空军学说和空优顾问给的 <code>+10% / +20% 空优任务效率</code> 依然会实打实提高你的空战交换比。</li></ul>
 <hr>
 </section>

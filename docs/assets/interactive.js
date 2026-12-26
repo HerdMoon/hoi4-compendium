@@ -66,7 +66,7 @@
           const mult = t.mastery ? t.mastery.multiplier : 1;
           const capManpower = Math.round(100000 / mult).toLocaleString();
           return `<tr>
-            <td><strong>${esc(t.name)}</strong><br><code>${esc(t.id)}</code></td>
+            <td><strong>${esc(t.name)}</strong></td>
             <td>${esc(t.mastery ? t.mastery.units.join(" / ") : "—")}</td>
             <td class="num"><strong>${mult}×</strong></td>
             <td class="num">≈ ${capManpower} 人力</td>
@@ -110,7 +110,6 @@
           return `<article class="doc-card${cls}">
             <div class="doc-card-head">
               <strong>${esc(s.name)}</strong>
-              <code style="font-size:11px">${esc(s.id)}</code>
             </div>
             <div>${pills.join("")}</div>
             <div class="doc-meta">

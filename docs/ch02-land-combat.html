@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>陆战伤害公式、多师破防、防空炮定量与泡泡算法 · 钢铁雄心 4 机制典 (v1.20.2.0)</title>
   <meta name="description" content="Hearts of Iron IV v1.20.2.0 (Operation Postern) 三军配置、陆海空战斗与补给公式、新版学说浏览器与全成就 40 档攻略">
-  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
-  <script defer src="assets/search-index.js?v=20261226a"></script>
-  <script defer src="assets/app.js?v=20261226a"></script>
-  <script defer src="assets/interactive.js?v=20261226a"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261226c">
+  <script defer src="assets/search-index.js?v=20261226c"></script>
+  <script defer src="assets/app.js?v=20261226c"></script>
+  <script defer src="assets/interactive.js?v=20261226c"></script>
 </head>
 <body data-page="ch02">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -83,7 +83,7 @@
 </section>
 <section class="mech-section" id="三-交战时组织度有固定减值吗-box"><h2 id="三-交战时组织度有固定减值吗">三、 交战时组织度有固定减值吗？</h2>
 <p><strong>结论：单纯“处于交战状态”本身没有固定的每小时组织度减值。</strong> 参战部队仅会<strong>停止恢复组织度</strong>，掉组织度主要来自敌方地面命中与空军轰炸。但实战中存在 <strong>3 种非敌方地面攻击的额外组织度消耗</strong>：</p>
-<ol><li><strong>移动消耗（<code>HOURLY_ORG_MOVEMENT_IMPACT = -0.2</code>）</strong>：行军、获胜向前推进或撤退时每小时固定 <code>-0.2</code>（受 <code>org_loss_when_moving</code> 与低可靠性影响）；<strong>原地静止防守不吃此惩罚</strong>。</li><li><strong>损耗与断补给（<code>ATTRITION_DAMAGE_ORG = 0.08</code>、<code>SUPPLY_ORG_MAX_CAP = 0.35</code>）</strong>：踩烂地/低补给触发红骷髅损耗会持续扣组织度；彻底断补给直接把组织度上限压到 <strong>35%</strong>。</li><li><strong>敌方空军 CAS 轰炸（<code>LAND_AIR_COMBAT_ORG_DICE_SIZE = 5</code>，<code>LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.035</code>）</strong>：完全无视地面防御/突破/装甲，直接每轮砸掉组织度。</li><li><em>反例</em>：开启 <strong>强攻 / 死守</strong> 指挥技能可免疫常规组织度损失，把伤害转嫁给 HP 血量/装备。</li></ol>
+<ol><li><strong>移动消耗（<code>HOURLY_ORG_MOVEMENT_IMPACT = -0.2</code>）</strong>：行军、获胜向前推进或撤退时每小时固定 <code>-0.2</code>（受 移动组织度损失 与低可靠性影响）；<strong>原地静止防守不吃此惩罚</strong>。</li><li><strong>损耗与断补给（<code>ATTRITION_DAMAGE_ORG = 0.08</code>、<code>SUPPLY_ORG_MAX_CAP = 0.35</code>）</strong>：踩烂地/低补给触发红骷髅损耗会持续扣组织度；彻底断补给直接把组织度上限压到 <strong>35%</strong>。</li><li><strong>敌方空军 CAS 轰炸（<code>LAND_AIR_COMBAT_ORG_DICE_SIZE = 5</code>，<code>LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.035</code>）</strong>：完全无视地面防御/突破/装甲，直接每轮砸掉组织度。</li><li><em>反例</em>：开启 <strong>强攻 / 死守</strong> 指挥技能可免疫常规组织度损失，把伤害转嫁给 HP 血量/装备。</li></ol>
 <hr>
 </section>
 <section class="mech-section" id="四-多个师打-1-个师时-是算总攻击力破防吗-box"><h2 id="四-多个师打-1-个师时-是算总攻击力破防吗">四、多个师打 1 个师时，是算总攻击力破防吗？</h2>
@@ -120,7 +120,7 @@
 </section>
 <section class="mech-section" id="六-战斗泡泡-battle-bubble-数字与颜色的底层算法-box"><h2 id="六-战斗泡泡-battle-bubble-数字与颜色的底层算法">六、 战斗泡泡（Battle Bubble）数字与颜色的底层算法</h2>
 <p>先说个前提：<strong>泡泡的具体 UI 算法是写死在 C++ 引擎里的</strong>，并没有像陆战伤害系数（<code>0.053</code> / <code>0.060</code>）那样把完整公式开放到脚本文件。</p>
-<p>在本地 <code>00_defines.lua</code> 里只暴露了两个权重参数，以及 <code>combat_l_english.yml</code> 里能看到引擎输出的 3 项结果：</p>
+<p>在本地 <code>00_defines.lua</code> 里只暴露了两个权重参数，以及 战斗界面本地化文本 里能看到引擎输出的 3 项结果：</p>
 <ul><li><code>COMBAT_VALUE_ORG_IMPORTANCE = 1</code>（总组织度在师战力评估里的权重）</li><li><code>COMBAT_VALUE_STR_IMPORTANCE = 1</code>（总兵力/HP 在师战力评估里的权重）</li><li>引擎输出：<strong>当前实力平衡（数字）</strong>、<strong>胜负趋势（颜色）</strong>、<strong>预计剩余战斗天数</strong>。</li></ul>
 <p>结合引擎参数和社区实测，泡泡本质上是把<strong>两个互相独立的计算结果</strong>塞进了同一个圆圈里：</p>
 <hr>

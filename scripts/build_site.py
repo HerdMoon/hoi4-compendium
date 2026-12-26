@@ -9,7 +9,7 @@ DATA = PROJ / "data"
 DOCS = PROJ / "docs"
 ASSETS = DOCS / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
-ASSET_VER = "20261226a"
+ASSET_VER = "20261226c"
 
 NAV_HUBS = [
     ("index.html", "总览与导览 · Overview", "var(--olive)", "home"),
