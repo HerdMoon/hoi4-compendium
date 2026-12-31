@@ -209,12 +209,20 @@
         return true;
       });
 
+      const guideMap = {
+        ENG_HIS: "runs-01-10.html#run-5",
+        BEL_DEM: "runs-01-10.html#run-6",
+        RAJ_MUG: "runs-01-10.html#run-7",
+        AST_ANZ: "runs-01-10.html#run-8",
+        PHI_SPA: "runs-01-10.html#run-9",
+        CHI_FAS: "runs-01-10.html#run-10",
+      };
       tbody.innerHTML = filtered
         .map((r) => {
           const checked = doneSet.has(r.id);
           const stars = "★".repeat(r.diff) + "☆".repeat(Math.max(0, 5 - r.diff));
           const dlcBadge = r.dlc ? `<span class="tag-pill special">${esc(r.dlc)}</span>` : `<span class="tag-pill ok">立即可玩</span>`;
-          const guideLink = r.seq <= 10 ? ` <a href="runs-01-10.html#run-${r.seq}" class="tag-pill info">深度攻略 →</a>` : "";
+          const guideLink = guideMap[r.id] ? ` <a href="${guideMap[r.id]}" class="tag-pill info">深度攻略 →</a>` : "";
           const achHtml = r.ach_details
             .map((a) => `<div><strong>${esc(a.name)}</strong> <span style="color:var(--ink-muted);font-size:12px">— ${esc(a.desc)}</span></div>`)
             .join("");

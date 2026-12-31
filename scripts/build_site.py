@@ -9,13 +9,13 @@ DATA = PROJ / "data"
 DOCS = PROJ / "docs"
 ASSETS = DOCS / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
-ASSET_VER = "20261226c"
+ASSET_VER = "20261231a"
 
 NAV_HUBS = [
     ("index.html", "总览与导览 · Overview", "var(--olive)", "home"),
     ("doctrines.html", "★ 新版学说与 90 子学说浏览器", "var(--p-doctrine)", "doctrines"),
     ("lab.html", "★ 四合一实战公式计算器", "var(--p-supply)", "lab"),
-    ("achievements.html", "★ 全成就 40 档交互路线图", "var(--p-ach)", "achievements"),
+    ("achievements.html", "★ 全成就 35 档交互路线图", "var(--p-ach)", "achievements"),
 ]
 
 NAV_CHAPTERS = [
@@ -435,7 +435,7 @@ def render_sidebar(active_key: str) -> str:
   </div>
   <div class="sidebar-foot">
     基准版本：HOI4 <strong>v1.20.2.0 (Operation Postern)</strong><br>
-    底层直采：<code>00_defines.lua</code> / 14 轨道 90 子学说 / <code>ai_equipment</code> / Steam 220/298 进度
+    底层直采：<code>00_defines.lua</code> / 14 轨道 90 子学说 / <code>ai_equipment</code> / Steam 229/298 进度
   </div>
 </aside>"""
 
@@ -528,12 +528,12 @@ def build_index():
     body = """<section class="hero-banner">
   <div class="eyebrow">HEARTS OF IRON IV · MECHANICS &amp; ACHIEVEMENT COMPENDIUM · v1.20.2.0</div>
   <h1>钢铁雄心 4 · 机制图谱、三军配置与全成就速查典</h1>
-  <p class="subtitle">直采本机 <strong>Hearts of Iron IV v1.20.2.0 (Operation Postern)</strong> 游戏源码（<code>00_defines.lua</code>、<code>common/doctrines/</code>、<code>common/units/</code>、<code>common/ai_equipment/</code>、<code>00_static_modifiers.txt</code>），融合 <code>@钢4ocea</code> 现版本实战配置与 Steam 成就数据（220 / 298），一站覆盖 <strong>三军编制、陆海空战斗公式、地块补给站、指挥部与突破点、新版四层学说体系、和平谈判与全成就 40 档攻略</strong>。</p>
+  <p class="subtitle">直采本机 <strong>Hearts of Iron IV v1.20.2.0 (Operation Postern)</strong> 游戏源码（<code>00_defines.lua</code>、<code>common/doctrines/</code>、<code>common/units/</code>、<code>common/ai_equipment/</code>、<code>00_static_modifiers.txt</code>），融合 <code>@钢4ocea</code> 现版本实战配置与 Steam 实时成就进度（<strong>229 / 298</strong>），一站覆盖 <strong>三军编制、陆海空战斗公式、地块补给站、指挥部与突破点、新版四层学说体系、和平谈判与全成就 35 档随机化路线图</strong>。</p>
   <div class="hero-meta-row">
     <span class="meta-chip">基准版本：v1.20.2.0 (1ca0)</span>
     <span class="meta-chip">14 学说轨道 · 90 子学说直采</span>
     <span class="meta-chip">4 合 1 实战公式实算器</span>
-    <span class="meta-chip">全成就 40 档随机化进度表</span>
+    <span class="meta-chip">全成就 35 档随机化（229/298）</span>
     <span class="meta-chip">按 Ctrl+K 或 / 全站秒搜</span>
   </div>
 </section>
@@ -548,8 +548,8 @@ def build_index():
     <p>实时实算：多师打 1 师破防与小时组织度伤害、师级防空炮 CAS/红空收益、地块补给逐步衰减、空战 3v1 探测与交换比。</p>
   </a>
   <a href="achievements.html" class="card" style="border-top:4px solid var(--p-ach)">
-    <h3>★ 全成就 40 档交互路线图</h3>
-    <p>基于 Steam 220/298 进度规划剩余 78 项成就：37 档立即可玩 + 3 档 TTBE，支持检索、难度筛选与本地打勾记录。</p>
+    <h3>★ 全成就 35 档交互路线图（12/31 新随机）</h3>
+    <p>基于最新 Steam 229/298 进度（已含 To The Bitter End）重新随机规划剩余 69 项成就：35 档全可玩，支持检索、筛选与本地打勾记录。</p>
   </a>
   <a href="runs-01-10.html" class="card" style="border-top:4px solid var(--p-warn)">
     <h3>★ 前十档深度攻略与防废档</h3>
@@ -846,8 +846,11 @@ def build_achievements_page():
 
     runs = []
     seq = 1
+    total_playable = len(cp["playable_order"])
+    s1_cut = max(1, total_playable // 3)
+    s2_cut = max(s1_cut + 1, (2 * total_playable) // 3)
     for group_key, stage_fn in [
-        ("playable_order", lambda s: "s1" if s <= 12 else ("s2" if s <= 26 else "s3")),
+        ("playable_order", lambda s: "s1" if s <= s1_cut else ("s2" if s <= s2_cut else "s3")),
         ("ttbe_order", lambda s: "ttbe"),
     ]:
         for r in cp[group_key]:
@@ -866,10 +869,17 @@ def build_achievements_page():
             })
             seq += 1
 
+    total_all = ra.get("total", 298)
+    base_unlocked = ra.get("unlocked_count", 229)
+    rem_count = ra.get("locked_count", 69)
+    pct_done = f"{(base_unlocked / total_all * 100):.1f}%"
+    n_runs = len(runs)
+    n_ttbe = len(cp.get("ttbe_order", []))
+
     ach_payload = {
-        "total": ra.get("total", 298),
-        "base_unlocked": ra.get("unlocked_count", 220),
-        "remaining": ra.get("locked_count", 78),
+        "total": total_all,
+        "base_unlocked": base_unlocked,
+        "remaining": rem_count,
         "runs": runs,
     }
     (ASSETS / "achievements-data.js").write_text(
@@ -877,24 +887,18 @@ def build_achievements_page():
         encoding="utf-8",
     )
 
-    # Also render sections 1, 2, 4 of the roadmap markdown below the interactive table
     roadmap_md = (CONTENT / "05_achievements_roadmap.md").read_text(encoding="utf-8")
-    # Keep strategy + stage notes + universal piggyback table (skip section III raw list since interactive table replaces it cleanly)
-    roadmap_trimmed = re.sub(
-        r"(?s)## 三、 全 40 档随机化开档顺序详解.*?(?=## 四、)",
-        "",
-        roadmap_md,
-    )
-    notes_html, _, _ = render_markdown_sections(roadmap_trimmed)
+    notes_html, _, _ = render_markdown_sections(roadmap_md)
+    ttbe_opt = f'<option value="ttbe">待补 DLC：To The Bitter End（{n_ttbe} 档）</option>' if n_ttbe else ""
 
     body = f"""<section class="hero-banner">
-  <div class="eyebrow">ACHIEVEMENT ROADMAP · STEAM 220 / 298 → 100%</div>
-  <h1>全成就 40 档随机化交互路线图（v1.20.2.0）</h1>
-  <p class="subtitle">基于本地 Steam 成就进度（<strong>220 / 298 已解锁，73.8%</strong>）规划剩余 <strong>78 项</strong>成就：共 <strong>37 档立即可玩</strong>（覆盖 73 项）+ <strong>3 档待补 <em>To The Bitter End</em></strong>（覆盖 5 项罗马尼亚成就）。遵循“尽量少开档、不卡双意识形态、同国不连档、前易后难穿插挑战”原则，支持本地勾选保存进度。</p>
+  <div class="eyebrow">ACHIEVEMENT ROADMAP · STEAM {base_unlocked} / {total_all} ({pct_done}) · 2026-12-31 重随机</div>
+  <h1>全成就 {n_runs} 档随机化交互路线图（v1.20.2.0）</h1>
+  <p class="subtitle">基于最新本地 Steam 成就进度（<strong>{base_unlocked} / {total_all} 已解锁，{pct_done}</strong>）重新随机规划剩余 <strong>{rem_count} 项</strong>成就：共 <strong>{n_runs} 档全部立即可玩</strong>（已检测到安装 <em>To The Bitter End</em>，罗马尼亚 3 档已直接并入随机池）。遵循“尽量少开档、不卡双意识形态、同国不连档、前易后难穿插挑战”原则，支持本地勾选保存进度。</p>
   <div class="hero-meta-row">
-    <span class="meta-chip">已解锁：220 / 298</span>
-    <span class="meta-chip">剩余：78 项 → 40 档</span>
-    <span class="meta-chip">前十档配独立深度攻略</span>
+    <span class="meta-chip">最新进度：{base_unlocked} / {total_all}（较上版 +9）</span>
+    <span class="meta-chip">剩余：{rem_count} 项 → {n_runs} 档全可玩</span>
+    <span class="meta-chip">随机种子：20261231（0 冲突）</span>
     <span class="meta-chip">进度自动保存在浏览器 localStorage</span>
   </div>
 </section>
@@ -904,7 +908,7 @@ def build_achievements_page():
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <div id="ach-progress-summary" style="font-size:13.5px"></div>
       <div style="display:flex;gap:8px">
-        <a href="runs-01-10.html" class="btn-pill primary">查看 #1–#10 深度攻略 →</a>
+        <a href="runs-01-10.html" class="btn-pill primary">查看已归档深度攻略 →</a>
         <button id="ach-reset-btn" type="button" class="btn-pill">重置本地勾选</button>
       </div>
     </div>
@@ -915,15 +919,15 @@ def build_achievements_page():
   </div>
 
   <section class="mech-section">
-    <h2>全 40 档交互排程表</h2>
+    <h2>全 {n_runs} 档随机排程表（2026-12-31 版）</h2>
     <div class="filter-bar">
       <input id="ach-search" class="input-ctrl" type="search" placeholder="搜索序号、国家、TAG、路线或成就英文名/条件...">
       <select id="ach-stage" class="select-ctrl">
-        <option value="all">全部阶段（40 档）</option>
-        <option value="s1">第一阶段：热身与爽局（#1–#12）</option>
-        <option value="s2">第二阶段：中度扩张与区域霸权（#13–#26）</option>
-        <option value="s3">第三阶段：硬核攻坚与大合档（#27–#37）</option>
-        <option value="ttbe">待补 DLC：To The Bitter End（#38–#40）</option>
+        <option value="all">全部阶段（{n_runs} 档）</option>
+        <option value="s1">第一阶段：热身与爽局（#1–#{s1_cut}）</option>
+        <option value="s2">第二阶段：中度扩张与区域霸权（#{s1_cut+1}–#{s2_cut}）</option>
+        <option value="s3">第三阶段：硬核攻坚与终极合档（#{s2_cut+1}–#{total_playable}）</option>
+        {ttbe_opt}
       </select>
       <select id="ach-diff" class="select-ctrl">
         <option value="all">全部难度</option>
@@ -945,13 +949,13 @@ def build_achievements_page():
 """
     render_page(
         "achievements.html",
-        "全成就 40 档交互路线图",
+        f"全成就 {n_runs} 档交互路线图",
         "全成就路线图",
         "achievements",
         body,
         wide=True,
         extra_scripts=["achievements-data.js"],
-        pager=(None, ("runs-01-10.html", "前十档深度攻略 (#1–#10)")),
+        pager=(None, ("runs-01-10.html", "重点档位深度攻略")),
     )
     return runs
 
@@ -963,7 +967,7 @@ def main():
         {"title": "全景总览 · 常见卡点一秒直达", "kind": "枢纽页", "href": "index.html", "sub": "核心系统总图与症状诊断索引", "kw": "总览 首页 overview"},
         {"title": "★ 新版学说与 90 子学说浏览器", "kind": "交互工具", "href": "doctrines.html", "sub": "v1.20.2.0 母学说/轨道里程碑/精通度与全部90子学说条件", "kw": "学说 母学说 子学说 精通 里程碑 mastery doctrine"},
         {"title": "★ 四合一实战公式计算器", "kind": "交互工具", "href": "lab.html", "sub": "陆战破防、师级防空、地块补给流、空战3v1交换比实时算", "kw": "计算器 实算 lab 破防 防空 补给 空战"},
-        {"title": "★ 全成就 40 档交互路线图", "kind": "交互工具", "href": "achievements.html", "sub": "Steam 220/298 剩余 78 项成就随机排程与勾选保存", "kw": "成就 路线图 40档 steam achievements"},
+        {"title": "★ 全成就 35 档交互路线图（229/298）", "kind": "交互工具", "href": "achievements.html", "sub": "Steam 229/298 剩余 69 项成就新随机排程（全 DLC 可玩）", "kw": "成就 路线图 35档 steam achievements"},
     ]
 
     build_index()
@@ -1045,9 +1049,17 @@ def main():
             "sub": f"{s['available_text']}｜精通：{s['mastery_summary']}",
             "kw": f"{s['id']} {s['name']} {s['track_name']} {s['folder']} {s['available_text']}",
         })
+    guide_map = {
+        "ENG_HIS": "runs-01-10.html#run-5",
+        "BEL_DEM": "runs-01-10.html#run-6",
+        "RAJ_MUG": "runs-01-10.html#run-7",
+        "AST_ANZ": "runs-01-10.html#run-8",
+        "PHI_SPA": "runs-01-10.html#run-9",
+        "CHI_FAS": "runs-01-10.html#run-10",
+    }
     for r in runs:
         ach_names = "、".join(a["name"] for a in r["ach_details"])
-        href = f"runs-01-10.html#run-{r['seq']}" if r["seq"] <= 10 else "achievements.html"
+        href = guide_map.get(r["id"], "achievements.html")
         search_index.append({
             "title": f"#{r['seq']} {r['country']}（{r['tag']}）· {r['route']}",
             "kind": "成就档",
